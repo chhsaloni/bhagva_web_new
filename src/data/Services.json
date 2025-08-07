@@ -1,0 +1,26 @@
+[
+    {
+        "title": "Horoscope",
+        "id": 1,
+        "description": "Get personalized horoscope based on your zodiac sign.",
+        "image": "/assets/NewHoroscope.png"
+    },
+    {
+        "title": "Book a Pandit",
+        "id": 2,
+        "description": "Find trusted and experienced pandits for any occasion.",
+        "image": "/assets/BookPooja.png"
+    },
+    {
+        "title": "Live Pooja",
+        "id": 3,
+        "description": "Join sacred rituals in real-time as they happen.",
+        "image": "/assets/Newlivepooja.png"
+    },
+    {
+        "title": "VR Darshan",
+        "id": 4,
+        "description": "Experience divine temples through immersive virtual reality.",
+        "image": "/assets/VrDarshan.png"
+    }
+]

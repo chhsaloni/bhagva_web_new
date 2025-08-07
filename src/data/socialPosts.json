@@ -1,0 +1,26 @@
+[
+    {
+        "username": "Aarti Kapoor",
+        "profileImage": "/assets/user1.png",
+        "platform": "Instagram",
+        "id": 1,
+        "caption": "Religious, Cultural and Digital Confluence Marks Grand Bhagva App Launch in Delhi",
+        "image": "/assets/launchEvent.png",
+        "likes": 120,
+        "comments": 15,
+        "shares": 5,
+        "timestamp": "2h ago"
+    },
+    {
+        "username": "BhagvaApp",
+        "profileImage": "/assets/user2.png",
+        "platform": "Facebook",
+        "id": 2,
+        "caption": "Catch our LIVE pooja event with saints and gurus.",
+        "image": "/assets/liveEvent.png",
+        "likes": 220,
+        "comments": 30,
+        "shares": 20,
+        "timestamp": "5h ago"
+    }
+]
