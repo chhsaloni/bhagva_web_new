@@ -8,6 +8,7 @@ import PurohitSection from 'src/components/ui/PurohitSection/PurohitSection';
 import { KundliSection } from 'src/components/ui/KundliSection/KundliSection';
 import { OurStoreSection } from 'src/components/ui/OurStoreSection/OurStoreSection';
 import { TestimonialSlider } from 'src/components/ui/TestimonialSlider/TestimonialSlider';
+import { DownloadAppSection } from 'src/components/ui/DownloadAppSection/DownloadAppSection';
 
 const HomePage = () => {
     return (
@@ -30,6 +31,7 @@ const HomePage = () => {
                 <KundliSection />
                 <OurStoreSection />
                 <TestimonialSlider />
+                <DownloadAppSection />
             </div>
         </>
     );

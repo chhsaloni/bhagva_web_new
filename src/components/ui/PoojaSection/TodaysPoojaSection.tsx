@@ -1,6 +1,6 @@
 // components/TodaysPooja/TodaysPoojaSection.tsx
 import CountdownTimer from './CountdownTimer';
-import { SaffronButton } from 'src/components/comman/Button';
+import { SaffronButton } from 'src/components/common/Button';
 
 const TodaysPoojaSection = () => (
     <section className="my-5 px-4">
