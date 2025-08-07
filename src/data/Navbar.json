@@ -1,0 +1,36 @@
+[
+    {
+        "label": "Our Store",
+        "path": "/store"
+    },
+    {
+        "label": "Register as Pandit",
+        "path": "/register"
+    },
+    {
+        "label": "Reach us",
+        "path": "/reach-us"
+    },
+    {
+        "label": "Plan your travel",
+        "path": "/plan-your-travel"
+    },
+    {
+        "label": "Partner with us",
+        "path": "/partners"
+    },
+    {
+        "label": "Pooja Vidhi",
+        "path": "/pooja-vidhi",
+        "children": [
+            {
+                "label": "Satyanarayan Pooja",
+                "path": "/pooja-vidhi/satyanarayan"
+            },
+            {
+                "label": "Griha Pravesh",
+                "path": "/pooja-vidhi/griha-pravesh"
+            }
+        ]
+    }
+]
