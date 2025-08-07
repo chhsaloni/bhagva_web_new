@@ -3,16 +3,13 @@
   "taskRoleArn": "arn:aws:iam::699475941677:role/ecsTaskExecutionRole",
   "executionRoleArn": "arn:aws:iam::699475941677:role/ecsTaskExecutionRole",
   "networkMode": "awsvpc",
-  "requiresCompatibilities": [
-    "FARGATE"
-  ],
+  "requiresCompatibilities": ["FARGATE"],
   "cpu": "256",
   "memory": "512",
   "containerDefinitions": [
     {
       "name": "bhagva-web-new-container-v1",
-      "image": "699475941677.dkr.ecr.ap-south-1.amazonaws.com/bhagva-web-new-v1",
-      "cpu": 0,
+      "image": "PLACEHOLDER_IMAGE_URI",
       "portMappings": [
         {
           "containerPort": 80,
@@ -21,7 +18,6 @@
         }
       ],
       "essential": true,
-      "environment": [],
       "logConfiguration": {
         "logDriver": "awslogs",
         "options": {

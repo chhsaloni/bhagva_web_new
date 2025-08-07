@@ -6,7 +6,7 @@ RUN npm install
 COPY . .
 RUN npm run build
 
-# ✅ Add this to debug
+# ✅ Optional debug
 RUN echo "---- Contents of dist ----" && ls -la /app/dist
 
 FROM nginx:alpine
