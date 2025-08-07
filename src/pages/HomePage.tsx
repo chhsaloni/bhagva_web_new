@@ -16,14 +16,14 @@ const HomePage = () => {
         <>
             <HeroCarousel />
             <div className="w-screen mt-4">
-                <div className="flex flex-col lg:flex-row gap-6 px-10">
+                <div className="flex flex-col lg:flex-row gap-6 md:px-10">
                     <div className="w-full lg:w-2/3 flex flex-col gap-6">
                         <ServicesSection />
                         <TodaysPoojaSection />
                         <PurohitSection />
                     </div>
                     <div className="hidden lg:block w-px mt-10 bg-[#FF9933]"></div>
-                    <div className="w-full lg:w-1/3 flex flex-col gap-6 ml-6">
+                    <div className="w-full lg:w-1/3 flex flex-col gap-6 md:ml-6">
                         <SocialFeed />
                         <JaapSection />
                         <BlogSpot />

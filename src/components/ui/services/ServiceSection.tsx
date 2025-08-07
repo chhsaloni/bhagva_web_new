@@ -16,11 +16,10 @@ const services = rawServices.map(service => ({
     ...service,
     image: imageMap[service.image],
 }));
-
 const ServicesSection = () => (
-    <section className="my-10 px-4">
-        <h2 className="text-3xl font-extrabold text-black mb-3">Services</h2>
-        <div className="flex gap-4  pb-2">
+    <section className="my-10 px-0 ">
+        <h2 className="text-3xl font-extrabold text-black mb-3 px-4 sm:px-0">Services</h2>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:flex lg:flex-wrap lg:gap-4">
             {services.map(service => (
                 <ServiceCard key={service.id} {...service} />
             ))}
