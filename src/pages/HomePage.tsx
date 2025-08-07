@@ -9,6 +9,7 @@ import { KundliSection } from 'src/components/ui/KundliSection/KundliSection';
 import { OurStoreSection } from 'src/components/ui/OurStoreSection/OurStoreSection';
 import { TestimonialSlider } from 'src/components/ui/TestimonialSlider/TestimonialSlider';
 import { DownloadAppSection } from 'src/components/ui/DownloadAppSection/DownloadAppSection';
+import { Footer } from 'src/components/ui/Footer/Footer';
 
 const HomePage = () => {
     return (
@@ -32,6 +33,7 @@ const HomePage = () => {
                 <OurStoreSection />
                 <TestimonialSlider />
                 <DownloadAppSection />
+                <Footer />
             </div>
         </>
     );
