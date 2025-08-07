@@ -1,5 +1,5 @@
 import storeImage from "../../../assets/StoreImg.png";
-import { SaffronButton } from "../../comman/Button";
+import { SaffronButton } from "../../common/Button";
 import ourStoreData from "../../../data/OurStore.json";
 
 

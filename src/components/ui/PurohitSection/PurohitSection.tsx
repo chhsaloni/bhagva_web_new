@@ -3,7 +3,7 @@ import P2 from '../../../assets/p2.jpg';
 import P3 from '../../../assets/p3.jpg';
 import P4 from '../../../assets/p4.jpg';
 import P5 from '../../../assets/p5.jpg';
-import { SaffronButton } from 'src/components/comman/Button';
+import { SaffronButton } from 'src/components/common/Button';
 
 const PurohitSection = () => {
     return (
