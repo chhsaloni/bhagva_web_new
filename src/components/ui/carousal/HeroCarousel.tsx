@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { ChevronRight, ChevronLeft } from 'lucide-react';
-import kailashKhair from '../../../assets/kailashKhair.png';
-const images = [kailashKhair, kailashKhair, kailashKhair];
+import carosal1 from '../../../assets/carosal1.png';
+import carosal2 from '../../../assets/carosal2.png';
+const images = [carosal1, carosal2];
 
 export const HeroCarousel = () => {
     const [current, setCurrent] = useState(0);
@@ -15,24 +16,24 @@ export const HeroCarousel = () => {
     };
 
     return (
-        <div className="relative w-full overflow-hidden h-[300px] sm:h-[350px] md:h-[450px] lg:h-[550px]">
-            <div className="flex transition-transform duration-700 ease-in-out h-full" style={{ transform: `translateX(-${current * 100}%)` }}>
+        <div className="relative w-full overflow-hidden h-[300px] sm:h-[350px] md:h-[450px] lg:h-[550px] rounded-b-2xl">
+            <div className="flex transition-transform duration-700 ease-in-out h-full" style={{ transform: `translateX(-${current * 100}%)` }} >
                 {images.map((image, index) => (
-                    <div key={index} className="w-full flex-shrink-0 bg-cover bg-center" style={{ backgroundImage: `url(${image})`, backgroundSize: 'cover', backgroundPosition: 'center', }} />
+                    <div key={index} className="min-w-full h-full bg-cover bg-center" style={{ backgroundImage: `url(${image})`, backgroundSize: 'cover', backgroundPosition: 'center', }} />
                 ))}
             </div>
-            <button onClick={prevSlide} className="absolute top-1/2 left-2 sm:left-3 transform -translate-y-1/2 bg-white/70 hover:bg-white rounded-full p-1 sm:p-2 transition-all">
+            <button onClick={prevSlide} className="absolute top-1/2 left-2 sm:left-3 transform -translate-y-1/2 bg-white/70 hover:bg-white rounded-full p-1 sm:p-2 transition-all" >
                 <ChevronLeft className="w-4 h-4 sm:w-6 sm:h-6 text-black" />
             </button>
-
-            <button onClick={nextSlide} className="absolute top-1/2 right-2 sm:right-3 transform -translate-y-1/2 bg-white/70 hover:bg-white rounded-full p-1 sm:p-2 transition-all" >
+            <button onClick={nextSlide} className="absolute top-1/2 right-2 sm:right-3 transform -translate-y-1/2 bg-white/70 hover:bg-white rounded-full p-1 sm:p-2 transition-all">
                 <ChevronRight className="w-4 h-4 sm:w-6 sm:h-6 text-black" />
             </button>
-            <div className="absolute bottom-2 sm:bottom-4 left-1/2 transform -translate-x-1/2 flex gap-2">
+            <div className="absolute py-1 px-3 rounded-full bg-slate-300 bottom-2 sm:bottom-4 left-1/2 transform -translate-x-1/2 flex gap-2 opacity-90">
                 {images.map((_, index) => (
-                    <div key={index} className={`w-2 h-2 sm:w-3 sm:h-3 rounded-full transition-all duration-300 ${index === current ? 'bg-orange-500' : 'bg-gray-300'}`} />
+                    <div key={index} className={`w-2 h-2 sm:w-3 sm:h-3 rounded-full transition-all duration-300 ${index === current ? 'bg-orange-500 px-3' : 'bg-white'}`} />
                 ))}
             </div>
         </div>
+
     );
 };

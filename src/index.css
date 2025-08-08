@@ -1,26 +1,40 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap");
 
-@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap");
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 :root {
-  /* 🌕 Saffron as primary (from your saffron[500]) */
-  --primary: 24 94% 56%; /* HSL equivalent of #f97316 (Tailwind saffron-500) */
+ --primary: 24 97% 55%; 
   --primary-foreground: 0 0% 100%;
-
-  /* 🔵 Light neutral secondary (optional) */
-  --secondary: 42 100% 90%; /* soft orange-yellow */
-  --secondary-foreground: 24 94% 30%; /* deeper saffron for contrast */
-
-  /* 🎨 Base UI colors */
-  --background: 0 0% 100%;
-  --foreground: 24 94% 10%;
-
-  --border: 24 94% 85%;
-  --input: 24 94% 95%;
-  --ring: 24 94% 60%;
+  --secondary: 28 100% 18%;
+  --secondary-foreground: 0 0% 100%;
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(24, 94%, 10%);
+  --border: hsl(24, 94%, 85%);
+  --input: hsl(24, 94%, 95%);
+  --ring: hsl(24, 94%, 60%);
 }
+
+html, body {
+  font-family: 'Poppins', sans-serif;
+}
+
+.number-font {
+  font-family: 'Inter', sans-serif; 
+}
+body {
+  font-family: 'Poppins', sans-serif;
+}
+
+*:is(:where(span, p, div, h1, h2, h3, h4, h5, h6)) {
+  font-family: 'Poppins', sans-serif;
+}
+
+*:where(:not(script)):has(> :matches(:is(span, div)):matches([data-number], [class*="number"])) {
+  font-family: 'Inter', sans-serif;
+}
+
 
 
 
