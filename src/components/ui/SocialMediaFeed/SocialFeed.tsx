@@ -30,17 +30,23 @@ interface YouTubeVideo {
   };
 }
 
-const IG_USER_ID = import.meta.env.VITE_INSTAGRAM_ID; // Replace with actual IG Business ID
+const IG_USER_ID = '17841401626862367';
+// = import.meta.env.VITE_INSTAGRAM_ID ; // Replace with actual IG Business ID
 
-const ACCESS_TOKEN_INSTA = import.meta.env
-  .VITE_INSTAGRAM_ACCESS_TOKEN as string;
+const ACCESS_TOKEN_INSTA  = 'EAATd8T4GqA0BPIB5CvI08BnzSFxCZAyVlceDtRLsxFWFwZAOFlCjSmAR56unfGhl5Gd5qOZBDatHCMdLEgwUxlnJrmZBgFXPeZBLGXtc4vHGmYNu7panuhjYLWiQz6p7sEX8A3X4MoSSkwxTEVVlK7xGiJWfgFcDPHVQyHUTUFRXgpJj6FrI0XR5BqU61QcBEikzhuHE9OB6siuBC';
+// = import.meta.env
+//   .VITE_INSTAGRAM_ACCESS_TOKEN as string;
 
-const FB_PAGE_ID = import.meta.env.VITE_FACEBOOK_PAGE_ID; // Replace with actual Facebook Page ID
-const FB_PAGE_ACCESS_TOKEN = import.meta.env
-  .VITE_FACEBOOK_ACCESS_TOKEN as string;
+const FB_PAGE_ID = '415256701667709';
+// = import.meta.env.VITE_FACEBOOK_PAGE_ID; // Replace with actual Facebook Page ID
+const FB_PAGE_ACCESS_TOKEN = 'EAAIbSlbA7JcBPDqP7xperHck6nS4PwKVRXfFng409Or9tZC8uBRDteDJPgWTArxiZBbDlnnW2EYOZAC5KqZAGOzxSxK1S8OoNJl6Nq4GfvRZC0hSWwd8HO9PC8g3mPApbnTDy8syPZAx4w7EuNZBTvQ4E3i5NzNU1fGuRKyrEAokyfwZBMeA890AXUPpyQ2wnF6wVlcfL4bIqBXaNR7WMupL';
+// = import.meta.env
+//   .VITE_FACEBOOK_ACCESS_TOKEN as string;
 
-const YOUTUBE_API_KEY = import.meta.env.VITE_YOUTUBE_API_KEY as string;
-const YOUTUBE_CHANNEL_ID = import.meta.env.VITE_YOUTUBE_CHANNEL_ID as string;
+const YOUTUBE_API_KEY  = 'AIzaSyDo08hVnziNIGmB38MYKSnnaCkj61ewaI0';
+// = import.meta.env.VITE_YOUTUBE_API_KEY as string;
+const YOUTUBE_CHANNEL_ID = 'UC02wOQwkjvz6PuNBho1EquA';
+// = import.meta.env.VITE_YOUTUBE_CHANNEL_ID as string;
 const SocialMediaFeed: React.FC = () => {
   const [activeTab, setActiveTab] = useState("Instagram");
   const [instaPosts, setInstaPosts] = useState<InstagramPost[]>([]);
