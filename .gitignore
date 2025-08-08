@@ -1,24 +1,43 @@
-# Logs
-logs
-*.log
+# Node modules
+node_modules/
+.pnpm-store/ # If using pnpm
+
+# Build output
+dist/
+build/
+out/
+
+# Log files
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
+.pnpm-debug.log* # If using pnpm
 
-node_modules
-dist
-dist-ssr
-*.local
+# Environment variables
+.env
+.env.local
+.env.*.local
 
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+# IDE and editor specific files
+.idea/ # JetBrains IDEs (IntelliJ IDEA, WebStorm, etc.)
+.vscode/ # VS Code
+*.swp # Vim swap files
+*.bak # Backup files
+*.swo # Vim swap files
+.DS_Store # macOS specific
+Thumbs.db # Windows specific
+
+# TypeScript specific
+*.tsbuildinfo
+
+# Test coverage reports
+coverage/
+
+# Cache files
+.vite/
+.eslintcache
+.prettiercache
+
+# Other temporary files
+temp/
+tmp/
