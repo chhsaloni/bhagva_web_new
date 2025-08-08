@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Menu, X, User } from 'lucide-react';
@@ -77,7 +78,20 @@ export const Navbar = () => {
                         </div>
                     </li>
                 </ul>
-            )}
-        </nav>
-    );
+              )}
+            </li>
+          ))}
+
+          <div className="flex flex-col gap-2 mt-4">
+            <div className="rounded-3xl w-full h-10 flex justify-center items-center bg-primary text-white text-sm">
+              Book Pooja
+            </div>
+            <div className="h-10 w-10 rounded-full bg-primary flex justify-center items-center mx-auto">
+              <User color="white" size={20} />
+            </div>
+          </div>
+        </ul>
+      )}
+    </nav>
+  );
 };
