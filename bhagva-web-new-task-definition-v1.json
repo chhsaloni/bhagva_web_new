@@ -29,27 +29,27 @@
       "secrets": [
         {
           "name": "VITE_INSTAGRAM_ACCESS_TOKEN",
-          "valueFrom": "arn:aws:secretsmanager:ap-south-1:699475941677:secret:bhagva-express-config-TORnV2:VITE_INSTAGRAM_ACCESS_TOKEN::"
+          "valueFrom": "arn:aws:secretsmanager:ap-south-1:699475941677:secret:bhagva-web-app-secrets-EeANOE:VITE_INSTAGRAM_ACCESS_TOKEN::"
         },
         {
           "name": "VITE_FACEBOOK_ACCESS_TOKEN",
-          "valueFrom": "arn:aws:secretsmanager:ap-south-1:699475941677:secret:bhagva-express-config-TORnV2:VITE_FACEBOOK_ACCESS_TOKEN::"
+          "valueFrom": "arn:aws:secretsmanager:ap-south-1:699475941677:secret:bhagva-web-app-secrets-EeANOE:VITE_FACEBOOK_ACCESS_TOKEN::"
         },
         {
           "name": "VITE_FACEBOOK_PAGE_ID",
-          "valueFrom": "arn:aws:secretsmanager:ap-south-1:699475941677:secret:bhagva-express-config-TORnV2:VITE_FACEBOOK_PAGE_ID::"
+          "valueFrom": "arn:aws:secretsmanager:ap-south-1:699475941677:secret:bhagva-web-app-secrets-EeANOE:VITE_FACEBOOK_PAGE_ID::"
         },
         {
           "name": "VITE_INSTAGRAM_ID",
-          "valueFrom": "arn:aws:secretsmanager:ap-south-1:699475941677:secret:bhagva-express-config-TORnV2:VITE_INSTAGRAM_ID::"
+          "valueFrom": "arn:aws:secretsmanager:ap-south-1:699475941677:secret:bhagva-web-app-secrets-EeANOE:VITE_INSTAGRAM_ID::"
         },
         {
           "name": "VITE_YOUTUBE_CHANNEL_ID",
-          "valueFrom": "arn:aws:secretsmanager:ap-south-1:699475941677:secret:bhagva-express-config-TORnV2:VITE_YOUTUBE_CHANNEL_ID::"
+          "valueFrom": "arn:aws:secretsmanager:ap-south-1:699475941677:secret:bhagva-web-app-secrets-EeANOE:VITE_YOUTUBE_CHANNEL_ID::"
         },
         {
           "name": "VITE_YOUTUBE_API_KEY",
-          "valueFrom": "arn:aws:secretsmanager:ap-south-1:699475941677:secret:bhagva-express-config-TORnV2:VITE_YOUTUBE_API_KEY::"
+          "valueFrom": "arn:aws:secretsmanager:ap-south-1:699475941677:secret:bhagva-web-app-secrets-EeANOE:VITE_YOUTUBE_API_KEY::"
         }
       ]
     }
