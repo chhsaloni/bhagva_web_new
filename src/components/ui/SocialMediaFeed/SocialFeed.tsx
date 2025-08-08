@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import bhagvaLogo from "../../../assets/Bhagva_logo.png";
-import { PiXBold } from "react-icons/pi";
 
 const tabs = ["Instagram", "Facebook", "YouTube"];
 
