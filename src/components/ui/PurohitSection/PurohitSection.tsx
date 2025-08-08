@@ -1,3 +1,4 @@
+
 import P1 from '../../../assets/p1.png';
 import P2 from '../../../assets/p2.jpg';
 import P3 from '../../../assets/p3.jpg';
@@ -34,16 +35,10 @@ const PurohitSection = () => {
                     </SaffronButton>
                 </div>
                 <img src={P1} alt="Purohit 3" className="rounded-xl object-cover w-40 h-80" />
-
-                <div className="flex flex-col gap-4">
-                    <img src={P5} alt="Purohit 5" className="rounded-xl object-cover w-60 h-28" />
-                    <img src={P4} alt="Purohit 4" className="rounded-xl object-cover w640 h-48" />
-                </div>
-            </div>
-
-
-        </section>
-    );
+        </div>
+      </div>
+    </section>
+  );
 };
 
 export default PurohitSection;
