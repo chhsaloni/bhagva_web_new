@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import bhagvaLogo from "../../../assets/Bhagva_logo.png";
+import { PiXBold } from "react-icons/pi";
 
 const tabs = ["Instagram", "Facebook", "YouTube"];
 
@@ -18,23 +19,40 @@ interface FacebookPost {
   created_time: string;
 }
 
-const IG_USER_ID = "17841401626862367"; // Replace with actual IG Business ID
+interface YouTubeVideo {
+  id: { videoId: string };
+  snippet: {
+    title: string;
+    description: string;
+    thumbnails: {
+      medium: { url: string };
+    };
+  };
+}
+
+const IG_USER_ID = import.meta.env.VITE_INSTAGRAM_ID; // Replace with actual IG Business ID
+
 const ACCESS_TOKEN_INSTA = import.meta.env
   .VITE_INSTAGRAM_ACCESS_TOKEN as string;
 
-const FB_PAGE_ID = "415256701667709"; // Replace with actual Facebook Page ID
+const FB_PAGE_ID = import.meta.env.VITE_FACEBOOK_PAGE_ID; // Replace with actual Facebook Page ID
 const FB_PAGE_ACCESS_TOKEN = import.meta.env
   .VITE_FACEBOOK_ACCESS_TOKEN as string;
 
+const YOUTUBE_API_KEY = import.meta.env.VITE_YOUTUBE_API_KEY as string;
+const YOUTUBE_CHANNEL_ID = import.meta.env.VITE_YOUTUBE_CHANNEL_ID as string;
 const SocialMediaFeed: React.FC = () => {
   const [activeTab, setActiveTab] = useState("Instagram");
   const [instaPosts, setInstaPosts] = useState<InstagramPost[]>([]);
   const [fbPosts, setFbPosts] = useState<FacebookPost[]>([]);
+  const [ytVideos, setYtVideos] = useState<YouTubeVideo[]>([]);
+  const [loading, setLoading] = useState(false);
 
   const [error, setError] = useState<string | null>(null);
   console.log("fbPosts", fbPosts);
   useEffect(() => {
     const fetchInstagramMedia = async () => {
+      setLoading(true); // START LOADING
       try {
         // Step 1: Get list of media IDs
         const res = await fetch(
@@ -44,6 +62,7 @@ const SocialMediaFeed: React.FC = () => {
 
         if (data.error) {
           setError(data.error.message);
+          setLoading(false);
           return;
         }
 
@@ -62,10 +81,13 @@ const SocialMediaFeed: React.FC = () => {
       } catch (err) {
         console.error("Failed to fetch Instagram posts:", err);
         setError("Failed to fetch Instagram posts");
+      } finally {
+        setLoading(false); // END LOADING
       }
     };
 
     const fetchFacebookPosts = async () => {
+      setLoading(true); // START LOADING
       try {
         const res = await fetch(
           `https://graph.facebook.com/v23.0/${FB_PAGE_ID}/posts?fields=message,full_picture,permalink_url,created_time&access_token=${FB_PAGE_ACCESS_TOKEN}`
@@ -75,6 +97,7 @@ const SocialMediaFeed: React.FC = () => {
 
         if (data.error) {
           setError(data.error.message);
+          setLoading(false);
           return;
         }
 
@@ -82,6 +105,32 @@ const SocialMediaFeed: React.FC = () => {
       } catch (err) {
         console.error(err);
         setError("Failed to fetch Facebook posts");
+      } finally {
+        setLoading(false); // END LOADING
+      }
+    };
+
+    const fetchYouTubeVideos = async () => {
+      setLoading(true); // START LOADING
+      try {
+        const res = await fetch(
+          `https://www.googleapis.com/youtube/v3/search?key=${YOUTUBE_API_KEY}&channelId=${YOUTUBE_CHANNEL_ID}&part=snippet,id&order=date&maxResults=5`
+        );
+        const data = await res.json();
+
+        if (data.error) {
+          setError(data.error.message);
+          setLoading(false);
+          return;
+        }
+
+        setYtVideos(data.items);
+        setError(null);
+      } catch (err) {
+        console.error("YouTube fetch error:", err);
+        setError("Failed to fetch YouTube videos");
+      } finally {
+        setLoading(false); // END LOADING
       }
     };
 
@@ -89,11 +138,9 @@ const SocialMediaFeed: React.FC = () => {
       fetchInstagramMedia();
     } else if (activeTab === "Facebook") {
       fetchFacebookPosts();
+    } else if (activeTab === "YouTube") {
+      fetchYouTubeVideos();
     }
-    // else if (activeTab === "YouTube") {
-    //     {
-
-    //     }
   }, [activeTab]);
 
   return (
@@ -120,92 +167,222 @@ const SocialMediaFeed: React.FC = () => {
 
       {error && <p className="text-red-500 text-sm">{error}</p>}
 
+      {loading &&
+        ((activeTab === "Instagram" && instaPosts.length === 0) ||
+          (activeTab === "Facebook" && fbPosts.length === 0) ||
+          (activeTab === "YouTube" && ytVideos.length === 0)) && (
+          <div className="flex justify-center py-10">
+            <div className="animate-spin rounded-full h-10 w-10 border-t-4 border-orange-500 border-solid"></div>
+          </div>
+        )}
+
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-        {activeTab === "Instagram" && instaPosts.length > 0 && (
-          <div
-            key={instaPosts[0].id}
-            className="p-4 bg-gray-50 rounded-xl shadow-sm transition hover:shadow-md"
-          >
-            <div className="flex items-center gap-3 mb-2">
-              <img
-                src={bhagvaLogo}
-                alt="Profile"
-                className="w-10 h-10 rounded-full"
-              />
-              <div>
-                <p className="font-semibold text-sm">Bhagva</p>
-                <p className="text-xs text-gray-500">Instagram Post</p>
+        {activeTab === "Instagram" &&
+          instaPosts.slice(0, 1).map((post) => (
+            <div
+              key={post.id}
+              className="p-4 bg-white border border-gray-200 rounded-2xl shadow-sm transition hover:shadow-md w-[347px]"
+            >
+              {/* Profile Header */}
+              <div className="flex items-center gap-3 mb-3">
+                <img
+                  src={bhagvaLogo}
+                  alt="Profile"
+                  className="w-10 h-10 rounded-full object-cover"
+                />
+                <div>
+                  <p className="font-semibold text-sm text-orange-700">
+                    Bhagva
+                  </p>
+                  <p className="text-xs text-gray-500">2 hours ago</p>
+                </div>
+              </div>
+
+              {/* Post Caption */}
+              <p className="text-sm text-gray-800 mb-3 line-clamp-2">
+                {post.caption}
+              </p>
+
+              {/* Media */}
+              {(post.media_type === "IMAGE" ||
+                post.media_type === "CAROUSEL_ALBUM") && (
+                <img
+                  src={post.media_url}
+                  alt="Instagram"
+                  className="w-full h-[147px] rounded-xl mb-3 object-cover"
+                />
+              )}
+              {post.media_type === "VIDEO" && (
+                <video
+                  controls
+                  src={post.media_url}
+                  className="w-full h-[147px] rounded-xl mb-3 object-cover"
+                />
+              )}
+
+              {/* Reactions */}
+              <div className="flex items-center justify-between w-[190px] h-[28px] gap-4 mt-2">
+                <span className="flex items-center gap-1 text-red-500">
+                  <span className="material-symbols-rounded text-lg">
+                    favorite
+                  </span>{" "}
+                  120
+                </span>
+                <span className="flex items-center gap-1 text-gray-500">
+                  <span className="material-symbols-rounded text-lg">
+                    chat_bubble
+                  </span>{" "}
+                  35
+                </span>
+                <span className="flex items-center gap-1 text-gray-500">
+                  <span className="material-symbols-rounded text-lg">
+                    repeat
+                  </span>{" "}
+                  15
+                </span>
               </div>
             </div>
+          ))}
+        {activeTab === "Facebook" &&
+          fbPosts.slice(0, 1).map((post) => (
+            <div
+              key={post.id}
+              className="p-4 bg-white border border-gray-200 rounded-2xl shadow-sm transition hover:shadow-md w-[347px]"
+            >
+              <div className="flex items-center gap-3 mb-3">
+                <img
+                  src={bhagvaLogo}
+                  alt="Profile"
+                  className="w-10 h-10 rounded-full object-cover"
+                />
+                <div>
+                  <p className="font-semibold text-sm text-orange-700">
+                    Bhagva
+                  </p>
+                  <p className="text-xs text-gray-500">2 hours ago</p>
+                </div>
+              </div>
 
-            <p className="text-sm text-gray-800 mb-2 line-clamp-2">
-              {instaPosts[0].caption}
-            </p>
+              <p className="text-sm text-gray-800 mb-3 line-clamp-2">
+                {post.message}
+              </p>
 
-            {instaPosts[0].media_type === "IMAGE" ||
-            instaPosts[0].media_type === "CAROUSEL_ALBUM" ? (
-              <img
-                src={instaPosts[0].media_url}
-                alt="Instagram"
-                className="w-full rounded-lg"
-              />
-            ) : instaPosts[0].media_type === "VIDEO" ? (
-              <video
-                controls
-                src={instaPosts[0].media_url}
-                className="w-full rounded-lg"
-              />
-            ) : null}
+              {post.full_picture && (
+                <img
+                  src={post.full_picture}
+                  alt="Facebook"
+                  className="w-full h-[147px] rounded-xl mb-3 object-cover"
+                />
+              )}
 
-            <div className="flex justify-between text-sm text-gray-600 mt-4">
-              <span>❤️ 120</span>
-              <span>💬 35</span>
-              <span>🔁 15</span>
-            </div>
-          </div>
-        )}
-        {activeTab === "Facebook" && fbPosts.length > 0 && (
-          <div
-            key={fbPosts[0].id}
-            className="p-4 bg-gray-50 rounded-xl shadow-sm transition hover:shadow-md"
-          >
-            <div className="flex items-center gap-3 mb-2">
-              <img
-                src={bhagvaLogo}
-                alt="Profile"
-                className="w-10 h-10 rounded-full"
-              />
-              <div>
-                <p className="font-semibold text-sm">Bhagva</p>
-                <p className="text-xs text-gray-500">Facebook Post</p>
+              <div className="flex items-center justify-between w-[190px] h-[28px] gap-4 mt-2">
+                <span className="flex items-center gap-1 text-red-500">
+                  <span className="material-symbols-rounded text-lg">
+                    favorite
+                  </span>{" "}
+                  120
+                </span>
+                <span className="flex items-center gap-1 text-gray-500">
+                  <span className="material-symbols-rounded text-lg">
+                    chat_bubble
+                  </span>{" "}
+                  35
+                </span>
+                <span className="flex items-center gap-1 text-gray-500">
+                  <span className="material-symbols-rounded text-lg">
+                    repeat
+                  </span>{" "}
+                  15
+                </span>
               </div>
             </div>
+          ))}
+        {activeTab === "YouTube" &&
+          ytVideos.slice(0, 1).map((video) => (
+            <div
+              key={video.id.videoId}
+              className="p-4 bg-white border border-gray-200 rounded-2xl shadow-sm transition hover:shadow-md w-[347px]"
+            >
+              <div className="flex items-center gap-3 mb-3">
+                <img
+                  src={bhagvaLogo}
+                  alt="Profile"
+                  className="w-10 h-10 rounded-full object-cover"
+                />
+                <div>
+                  <p className="font-semibold text-sm text-orange-700">
+                    Bhagva
+                  </p>
+                  <p className="text-xs text-gray-500">2 hours ago</p>
+                </div>
+              </div>
 
-            <p className="text-sm text-gray-800 mb-2 line-clamp-2">
-              {fbPosts[0].message}
-            </p>
+              <p className="text-sm text-gray-800 mb-3 line-clamp-2">
+                {video.snippet.title}
+              </p>
 
-            {fbPosts[0].full_picture && (
-              <img
-                src={fbPosts[0].full_picture}
-                alt="Facebook"
-                className="w-full rounded-lg"
-              />
-            )}
+              <iframe
+                width="100%"
+                height="147"
+                className="rounded-xl mb-3"
+                src={`https://www.youtube.com/embed/${video.id.videoId}`}
+                title="YouTube video"
+                frameBorder="0"
+                allowFullScreen
+              ></iframe>
 
-            <div className="flex justify-between text-sm text-gray-600 mt-4">
-              <span>👍 120</span>
-              <span>💬 20</span>
-              <span>🔁 10</span>
+              <div className="flex items-center justify-between w-[190px] h-[28px] gap-4 mt-2">
+                <span className="flex items-center gap-1 text-red-500">
+                  <span className="material-symbols-rounded text-lg">
+                    favorite
+                  </span>{" "}
+                  120
+                </span>
+                <span className="flex items-center gap-1 text-gray-500">
+                  <span className="material-symbols-rounded text-lg">
+                    chat_bubble
+                  </span>{" "}
+                  35
+                </span>
+                <span className="flex items-center gap-1 text-gray-500">
+                  <span className="material-symbols-rounded text-lg">
+                    repeat
+                  </span>{" "}
+                  15
+                </span>
+              </div>
             </div>
-          </div>
-        )}
+          ))}
       </div>
 
-      {instaPosts.length > 0 && (
+      {activeTab === "YouTube" && ytVideos.length > 0 && (
+        <div className="text-center mt-6">
+          <a
+            href={`https://www.youtube.com/channel/${YOUTUBE_CHANNEL_ID}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-orange-500 hover:bg-orange-600 text-white text-sm px-6 py-2 rounded-full shadow"
+          >
+            See More Videos
+          </a>
+        </div>
+      )}
+      {activeTab === "Instagram" && instaPosts.length > 0 && (
         <div className="text-center mt-6">
           <a
             href="https://www.instagram.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-orange-500 hover:bg-orange-600 text-white text-sm px-6 py-2 rounded-full shadow"
+          >
+            See More Posts
+          </a>
+        </div>
+      )}
+      {activeTab === "Facebook" && fbPosts.length > 0 && (
+        <div className="text-center mt-6">
+          <a
+            href="https://www.facebook.com/"
             target="_blank"
             rel="noopener noreferrer"
             className="bg-orange-500 hover:bg-orange-600 text-white text-sm px-6 py-2 rounded-full shadow"
