@@ -1,5 +1,5 @@
 import kundli from "../../../assets/kundli.svg";
-import { SaffronButton } from "../../comman/Button";
+import { SaffronButton } from "../../common/Button";
 import knowYourStar from "../../../data/KnowYourStar.json";
 
 export const KundliSection = () => {

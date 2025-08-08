@@ -1,7 +1,7 @@
 // tailwind.config.ts
 import type { Config } from "tailwindcss";
-import flowbitePlugin from 'flowbite/plugin';
-import tailwindcssAnimate from 'tailwindcss-animate';
+import flowbitePlugin from "flowbite/plugin";
+import tailwindcssAnimate from "tailwindcss-animate";
 
 const config = {
   darkMode: ["class"],
@@ -15,7 +15,7 @@ const config = {
     "./components/**/*.{ts,tsx}",
     "./app/**/*.{ts,tsx}",
     "./node_modules/flowbite/**/*.js",
-    './src/**/*.{js,ts,jsx,tsx}',
+    "./src/**/*.{js,ts,jsx,tsx}",
     // Flowbite
   ],
 
@@ -26,12 +26,13 @@ const config = {
       // ➜ both families are now accessible: `font-sans` & `font-inter`
       sans: ["Manrope", "system-ui", "serif"],
       inter: ["Inter", "system-ui", "sans-serif"],
+      poppins: ["Poppins", "sans-serif"],
     },
 
     container: {
       center: true,
-      padding: "2rem",            // ← “2rem” from the second file
-      screens: { "2xl": "1400px" } // ← extra screen size
+      padding: "2rem", // ← “2rem” from the second file
+      screens: { "2xl": "1400px" }, // ← extra screen size
     },
 
     extend: {
@@ -68,10 +69,17 @@ const config = {
 
       /* ---------------- Font sizes ---------------- */
       fontSize: {
-        13: "13px", 15: "15px", 17: "17px",
-        22: "22px", 28: "28px", 34: "34px",
-        40: "40px", 44: "44px", 50: "50px",
-        56: "56px", 64: "64px",
+        13: "13px",
+        15: "15px",
+        17: "17px",
+        22: "22px",
+        28: "28px",
+        34: "34px",
+        40: "40px",
+        44: "44px",
+        50: "50px",
+        56: "56px",
+        64: "64px",
       },
 
       /* ----------------- Colour palette ----------------- */
@@ -186,10 +194,7 @@ const config = {
     },
   },
 
-  plugins: [
-    flowbitePlugin,
-    tailwindcssAnimate,
-  ],
+  plugins: [flowbitePlugin, tailwindcssAnimate],
 } satisfies Config;
 
 export default config;
