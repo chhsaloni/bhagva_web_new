@@ -1,5 +1,4 @@
 import blog1 from "../../../assets/blog1.png";
-
 const BlogSpot = () => {
   return (
     <section className="my-10 px-4">

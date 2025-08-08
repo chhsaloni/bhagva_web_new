@@ -23,16 +23,16 @@ const config = {
 
   theme: {
     fontFamily: {
-      // ➜ both families are now accessible: `font-sans` & `font-inter`
-      sans: ["Manrope", "system-ui", "serif"],
+      sans: ["Poppins", "system-ui", "sans-serif"],
       inter: ["Inter", "system-ui", "sans-serif"],
       poppins: ["Poppins", "sans-serif"],
     },
 
+
     container: {
       center: true,
-      padding: "2rem", // ← “2rem” from the second file
-      screens: { "2xl": "1400px" }, // ← extra screen size
+      padding: "2rem",
+      screens: { "2xl": "1400px" }
     },
 
     extend: {

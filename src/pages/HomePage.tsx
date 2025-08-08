@@ -10,10 +10,12 @@ import { OurStoreSection } from 'src/components/ui/OurStoreSection/OurStoreSecti
 import { TestimonialSlider } from 'src/components/ui/TestimonialSlider/TestimonialSlider';
 import { DownloadAppSection } from 'src/components/ui/DownloadAppSection/DownloadAppSection';
 import { Footer } from 'src/components/ui/Footer/Footer';
+import SearchLocation from 'src/components/ui/carousal/SearchLocation';
 
 const HomePage = () => {
     return (
         <>
+            <SearchLocation />
             <HeroCarousel />
             <div className="w-screen mt-4">
                 <div className="flex flex-col lg:flex-row gap-6 md:px-10">
