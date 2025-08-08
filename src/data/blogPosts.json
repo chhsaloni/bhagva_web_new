@@ -1,3 +1,5 @@
+
+
 [
     {
         "title": "Explore God in Hinduism: Is There One or Many?",
@@ -6,13 +8,5 @@
         "id": 1,
         "timestamp": "1 day ago",
         "image": "/assets/blog1.png"
-    },
-    {
-        "title": "How to Perform Daily Pooja at Home",
-        "description": "A simple guide to doing daily pooja at home with minimal setup.",
-        "id": 2,
-        "author": "Bhagva Team",
-        "timestamp": "3 days ago",
-        "image": "/assets/blog2.png"
     }
 ]

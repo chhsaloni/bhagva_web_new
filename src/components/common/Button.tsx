@@ -1,4 +1,5 @@
 import React from "react";
+
 import { cn } from '../utils/utils'
 
 interface SaffronButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -11,8 +12,8 @@ export const SaffronButton = React.forwardRef<HTMLButtonElement, SaffronButtonPr
             <button
                 ref={ref}
                 className={cn(
-                    "bg-primary text-white px-6 py-3 rounded-full font-semibold text-sm transition-all duration-300 ease-in-out",
-                    "hover:scale-105 hover:brightness-110 hover:shadow-lg",
+                    "bg-primary text-white px-6 py-auto rounded-full text-sm transition-all duration-300 ease-in-out",
+                    "hover:bg-secondary ",
                     "disabled:opacity-50 disabled:cursor-not-allowed",
                     fullWidth && "w-full",
                     className
@@ -24,5 +25,6 @@ export const SaffronButton = React.forwardRef<HTMLButtonElement, SaffronButtonPr
         );
     }
 );
+
 
 SaffronButton.displayName = "SaffronButton";

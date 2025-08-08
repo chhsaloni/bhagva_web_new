@@ -1,119 +1,82 @@
-import { useState } from "react";
-import { Menu, X, User, ChevronDown } from "lucide-react";
-import BhagvaLogo from "../../../assets/BhagvaLogo.png";
+
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Menu, X, User } from 'lucide-react';
+import BhagvaLogo from '../../../assets/BhagvaLogo.png';
+import { SaffronButton } from 'src/components/common/Button';
+
 const navItems = [
-  {
-    label: "Our Store",
-    path: "/store",
-  },
-  {
-    label: "Register as Pandit",
-    path: "/register",
-  },
-  {
-    label: "Reach Us",
-    path: "/reach-us",
-    children: [
-      { label: "Contact", path: "/reach-us/contact" },
-      { label: "Support", path: "/reach-us/support" },
-    ],
-  },
-  {
-    label: "Plan your travel",
-    path: "/plan-your-travel",
-  },
-  {
-    label: "Partner with us",
-    path: "/partners",
-  },
-  {
-    label: "Pooja Vidhi",
-    path: "/pooja-vidhi",
-  },
+    { label: 'Our Store', path: '/#' },
+    { label: 'Register as Pandit', path: '/#' },
+    { label: 'Reach Us', path: '/reach-us' },
+    { label: 'Plan your travel', path: '/#' },
+    { label: 'Partner with us', path: '/#' },
+    { label: 'Pooja Vidhi', path: '/#' },
 ];
 
 export const Navbar = () => {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+    const [mobileOpen, setMobileOpen] = useState(false);
 
-  return (
-    <nav className="bg-white shadow-md px-4 md:px-8 py-3 sticky top-0 z-50">
-      <div className="flex justify-between items-center">
-        <a href="/" className="flex items-center">
-          <img
-            src={BhagvaLogo}
-            alt="Bhagva Logo"
-            className="h-10 w-40 object-contain"
-          />
-        </a>
-        <ul className="hidden md:flex gap-6 items-center">
-          {navItems.map((item, index) => (
-            <li
-              key={item.path}
-              className="relative group"
-              onMouseEnter={() => setHoveredIndex(index)}
-              onMouseLeave={() => setHoveredIndex(null)}
-            >
-              <a
-                href={item.path}
-                className="text-primary hover:text-secondary flex items-center gap-1"
-              >
-                {item.label}
-                {item.children && <ChevronDown size={14} />}
-              </a>
-              {item.children && hoveredIndex === index && (
-                <ul className="absolute top-full left-0 mt-2 bg-white border rounded shadow-md min-w-[180px] z-50">
-                  {item.children.map((child) => (
-                    <li key={child.path}>
-                      <a
-                        href={child.path}
-                        className="block px-4 py-2 text-gray-700 hover:bg-primary/10"
-                      >
-                        {child.label}
-                      </a>
+    return (
+        <nav className="bg-white shadow-md px-4 md:px-8 py-3 sticky top-0 z-50">
+            <div className="flex justify-between items-center">
+                <div className="flex-shrink-0">
+                    <Link to="/" className="flex items-center">
+                        <img src={BhagvaLogo} alt="Bhagva Logo" className="h-10 w-40 object-contain" />
+                    </Link>
+                </div>
+                <div className="hidden md:block h-10">
+                    <ul className="inline-flex items-center gap-[28px] font-poppins font-medium text-[13px] leading-[18px] text-black-text h-full">
+                        {navItems.map((item) => (
+                            <li key={item.label} className="flex items-center h-full hover:underline underline-offset-[15px]">
+                                <Link
+                                    to={item.path}
+                                    className="hover:text-[hsl(var(--primary))] decoration-[3px] decoration-[hsl(var(--primary))] transition-colors duration-200"
+                                >
+                                    {item.label}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+                <div className="hidden sm:flex items-center h-full space-x-4">
+                    <SaffronButton className="bg-primary text-white px-6 py-1 h-8 rounded-full font-medium transition-all duration-200">
+                        Book Pooja
+                    </SaffronButton>
+                    <div className="h-8 w-8 rounded-full bg-primary flex justify-center items-center cursor-pointer">
+                        <User color="white" size={20} />
+                    </div>
+                </div>
+                <div className="md:hidden flex items-center">
+                    <button onClick={() => setMobileOpen(!mobileOpen)}>
+                        {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+                    </button>
+                </div>
+            </div>
+
+            {mobileOpen && (
+                <ul className="md:hidden mt-4 space-y-2 px-2 font-poppins font-medium text-[12px] leading-[18px] text-black-text">
+                    {navItems.map((item) => (
+                        <li key={item.label}>
+                            <Link
+                                to={item.path}
+                                className="block px-4 py-2 hover:text-[hsl(var(--primary))] hover:underline underline-offset-4 decoration-[hsl(var(--primary))] rounded transition-colors"
+                            >
+                                {item.label}
+                            </Link>
+                        </li>
+                    ))}
+
+                    <li>
+                        <SaffronButton className="w-full flex items-center justify-center gap-2 rounded-3xl py-3 bg-primary text-white text-sm font-poppins font-medium hover:opacity-90 transition">
+                            Book Pooja
+                        </SaffronButton>
                     </li>
-                  ))}
-                </ul>
-              )}
-            </li>
-          ))}
-        </ul>
-        <div className="hidden md:flex items-center gap-3">
-          <div className="rounded-3xl w-32 h-8 flex justify-center items-center bg-primary text-white text-sm cursor-pointer">
-            Book Pooja
-          </div>
-          <div className="h-8 w-8 rounded-full bg-primary flex justify-center items-center cursor-pointer">
-            <User color="white" size={20} />
-          </div>
-        </div>
-        <div className="md:hidden flex items-center">
-          <button onClick={() => setMobileOpen(!mobileOpen)}>
-            {mobileOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
-      </div>
-      {mobileOpen && (
-        <ul className="md:hidden mt-4 space-y-2 px-2">
-          {navItems.map((item) => (
-            <li key={item.path}>
-              <a
-                href={item.path}
-                className="block px-4 py-2 text-primary hover:bg-primary/10 rounded"
-              >
-                {item.label}
-              </a>
-              {item.children && (
-                <ul className="pl-4 space-y-1">
-                  {item.children.map((child) => (
-                    <li key={child.path}>
-                      <a
-                        href={child.path}
-                        className="block px-4 py-1 text-gray-700 hover:bg-primary/10 rounded"
-                      >
-                        {child.label}
-                      </a>
+                    <li>
+                        <div className="h-10 w-10 rounded-full bg-primary flex justify-center items-center mx-auto cursor-pointer">
+                            <User color="white" size={20} />
+                        </div>
                     </li>
-                  ))}
                 </ul>
               )}
             </li>
