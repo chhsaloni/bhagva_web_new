@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from "react";
 import bhagvaLogo from "../../../assets/Bhagva_logo.png";
 import { Link } from "react-router-dom";
@@ -170,7 +171,7 @@ const SocialMediaFeed: React.FC = () => {
       </div>
 
       {error && <p className="text-red-500 text-sm">{error}</p>}
-      {/* Loading Spinner */}
+
       {loading &&
         ((activeTab === "Instagram" && instaPosts.length === 0) ||
           (activeTab === "Facebook" && fbPosts.length === 0) ||
@@ -185,7 +186,7 @@ const SocialMediaFeed: React.FC = () => {
           instaPosts.slice(0, 1).map((post) => (
             <div
               key={post.id}
-              className="p-4 bg-white border border-gray-200 rounded-2xl shadow-sm transition hover:shadow-md w-full sm:w-[347px]"
+              className="p-4 bg-white border border-gray-200 rounded-2xl shadow-sm transition hover:shadow-md w-[347px]"
             >
               {/* Profile Header */}
               <div className="flex items-center gap-3 mb-3">
@@ -205,7 +206,7 @@ const SocialMediaFeed: React.FC = () => {
 
               {/* Media */}
               {(post.media_type === "IMAGE" ||
-                post.media_type === "CAROUSEL_ALBUM") && 
+                post.media_type === "CAROUSEL_ALBUM") && (
                   <img
                     src={post.media_url}
                     alt="Instagram"
@@ -216,17 +217,17 @@ const SocialMediaFeed: React.FC = () => {
                 <video
                   controls
                   src={post.media_url}
-                  className="w-full h-[147px] sm:h-[147px] rounded-xl mb-3 object-cover"
+                  className="w-full h-[147px] rounded-xl mb-3 object-cover"
                 />
               )}
 
               {/* Reactions */}
-              <div className="flex items-center justify-between w-[190px] h-[28px] gap-4 mt-2 text-sm">
+              <div className="flex items-center justify-between w-[190px] h-[28px] gap-4 mt-2">
                 <span className="flex items-center gap-1 text-red-500">
                   <span className="material-symbols-rounded text-lg">
                     favorite
                   </span>{" "}
-                  10
+                  120
                 </span>
                 <span className="flex items-center gap-1 text-gray-500">
                   <span className="material-symbols-rounded text-lg">
@@ -245,7 +246,10 @@ const SocialMediaFeed: React.FC = () => {
           ))}
         {activeTab === "Facebook" &&
           fbPosts.slice(0, 1).map((post) => (
-            <div key={post.id} className="p-4 bg-white border border-gray-200 rounded-2xl shadow-sm transition hover:shadow-md w-[347px]">
+            <div
+              key={post.id}
+              className="p-4 bg-white border border-gray-200 rounded-2xl shadow-sm transition hover:shadow-md w-[347px]"
+            >
               <div className="flex items-center gap-3 mb-3">
                 <img
                   src={bhagvaLogo}
@@ -277,19 +281,19 @@ const SocialMediaFeed: React.FC = () => {
                   <span className="material-symbols-rounded text-lg">
                     favorite
                   </span>{" "}
-                  250
+                  120
                 </span>
                 <span className="flex items-center gap-1 text-gray-500">
                   <span className="material-symbols-rounded text-lg">
                     chat_bubble
                   </span>{" "}
-                  25
+                  35
                 </span>
                 <span className="flex items-center gap-1 text-gray-500">
                   <span className="material-symbols-rounded text-lg">
                     repeat
                   </span>{" "}
-                  17
+                  15
                 </span>
               </div>
             </div>
@@ -322,19 +326,19 @@ const SocialMediaFeed: React.FC = () => {
                   <span className="material-symbols-rounded text-lg">
                     favorite
                   </span>{" "}
-                  135
+                  120
                 </span>
                 <span className="flex items-center gap-1 text-gray-500">
                   <span className="material-symbols-rounded text-lg">
                     chat_bubble
                   </span>{" "}
-                  55
+                  35
                 </span>
                 <span className="flex items-center gap-1 text-gray-500">
                   <span className="material-symbols-rounded text-lg">
                     repeat
                   </span>{" "}
-                  10
+                  15
                 </span>
               </div>
             </div>
