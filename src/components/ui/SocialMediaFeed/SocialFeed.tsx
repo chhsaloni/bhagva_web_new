@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 import bhagvaLogo from "../../../assets/Bhagva_logo.png";
 
@@ -30,22 +29,24 @@ interface YouTubeVideo {
   };
 }
 
-const IG_USER_ID = '17841401626862367';
+const IG_USER_ID = "17841401626862367";
 // = import.meta.env.VITE_INSTAGRAM_ID ; // Replace with actual IG Business ID
 
-const ACCESS_TOKEN_INSTA  = 'EAATd8T4GqA0BPIB5CvI08BnzSFxCZAyVlceDtRLsxFWFwZAOFlCjSmAR56unfGhl5Gd5qOZBDatHCMdLEgwUxlnJrmZBgFXPeZBLGXtc4vHGmYNu7panuhjYLWiQz6p7sEX8A3X4MoSSkwxTEVVlK7xGiJWfgFcDPHVQyHUTUFRXgpJj6FrI0XR5BqU61QcBEikzhuHE9OB6siuBC';
+const ACCESS_TOKEN_INSTA =
+  "EAATd8T4GqA0BPIB5CvI08BnzSFxCZAyVlceDtRLsxFWFwZAOFlCjSmAR56unfGhl5Gd5qOZBDatHCMdLEgwUxlnJrmZBgFXPeZBLGXtc4vHGmYNu7panuhjYLWiQz6p7sEX8A3X4MoSSkwxTEVVlK7xGiJWfgFcDPHVQyHUTUFRXgpJj6FrI0XR5BqU61QcBEikzhuHE9OB6siuBC";
 // = import.meta.env
 //   .VITE_INSTAGRAM_ACCESS_TOKEN as string;
 
-const FB_PAGE_ID = '415256701667709';
+const FB_PAGE_ID = "415256701667709";
 // = import.meta.env.VITE_FACEBOOK_PAGE_ID; // Replace with actual Facebook Page ID
-const FB_PAGE_ACCESS_TOKEN = 'EAAIbSlbA7JcBPDqP7xperHck6nS4PwKVRXfFng409Or9tZC8uBRDteDJPgWTArxiZBbDlnnW2EYOZAC5KqZAGOzxSxK1S8OoNJl6Nq4GfvRZC0hSWwd8HO9PC8g3mPApbnTDy8syPZAx4w7EuNZBTvQ4E3i5NzNU1fGuRKyrEAokyfwZBMeA890AXUPpyQ2wnF6wVlcfL4bIqBXaNR7WMupL';
+const FB_PAGE_ACCESS_TOKEN =
+  "EAAIbSlbA7JcBPDqP7xperHck6nS4PwKVRXfFng409Or9tZC8uBRDteDJPgWTArxiZBbDlnnW2EYOZAC5KqZAGOzxSxK1S8OoNJl6Nq4GfvRZC0hSWwd8HO9PC8g3mPApbnTDy8syPZAx4w7EuNZBTvQ4E3i5NzNU1fGuRKyrEAokyfwZBMeA890AXUPpyQ2wnF6wVlcfL4bIqBXaNR7WMupL";
 // = import.meta.env
 //   .VITE_FACEBOOK_ACCESS_TOKEN as string;
 
-const YOUTUBE_API_KEY  = 'AIzaSyDo08hVnziNIGmB38MYKSnnaCkj61ewaI0';
+const YOUTUBE_API_KEY = "AIzaSyDo08hVnziNIGmB38MYKSnnaCkj61ewaI0";
 // = import.meta.env.VITE_YOUTUBE_API_KEY as string;
-const YOUTUBE_CHANNEL_ID = 'UC02wOQwkjvz6PuNBho1EquA';
+const YOUTUBE_CHANNEL_ID = "UC02wOQwkjvz6PuNBho1EquA";
 // = import.meta.env.VITE_YOUTUBE_CHANNEL_ID as string;
 const SocialMediaFeed: React.FC = () => {
   const [activeTab, setActiveTab] = useState("Instagram");
@@ -150,10 +151,8 @@ const SocialMediaFeed: React.FC = () => {
   }, [activeTab]);
 
   return (
-    <div className="w-full max-w-3xl mx-auto p-4 bg-white rounded-xl shadow">
-      <h2 className="text-xl font-semibold text-orange-600 mb-4">
-        Social Media Feed
-      </h2>
+    <div className="w-full max-w-3xl mx-auto  bg-white px-4 sm:px-0">
+      <h2 className="text-xl sm:text-xl mb-4">Social Media Feed</h2>
 
       <div className="border-b border-gray-200 flex mb-4">
         {tabs.map((tab) => (
@@ -172,7 +171,7 @@ const SocialMediaFeed: React.FC = () => {
       </div>
 
       {error && <p className="text-red-500 text-sm">{error}</p>}
-
+      {/* Loading Spinner */}
       {loading &&
         ((activeTab === "Instagram" && instaPosts.length === 0) ||
           (activeTab === "Facebook" && fbPosts.length === 0) ||
@@ -181,13 +180,13 @@ const SocialMediaFeed: React.FC = () => {
             <div className="animate-spin rounded-full h-10 w-10 border-t-4 border-orange-500 border-solid"></div>
           </div>
         )}
-
+      {/* Post Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         {activeTab === "Instagram" &&
           instaPosts.slice(0, 1).map((post) => (
             <div
               key={post.id}
-              className="p-4 bg-white border border-gray-200 rounded-2xl shadow-sm transition hover:shadow-md w-[347px]"
+              className="p-4 bg-white border border-gray-200 rounded-2xl shadow-sm transition hover:shadow-md w-full sm:w-[347px]"
             >
               {/* Profile Header */}
               <div className="flex items-center gap-3 mb-3">
@@ -215,24 +214,24 @@ const SocialMediaFeed: React.FC = () => {
                 <img
                   src={post.media_url}
                   alt="Instagram"
-                  className="w-full h-[147px] rounded-xl mb-3 object-cover"
+                  className="w-full h-[147px]  sm:h-[147px]  rounded-xl mb-3 object-cover"
                 />
               )}
               {post.media_type === "VIDEO" && (
                 <video
                   controls
                   src={post.media_url}
-                  className="w-full h-[147px] rounded-xl mb-3 object-cover"
+                  className="w-full h-[147px] sm:h-[147px] rounded-xl mb-3 object-cover"
                 />
               )}
 
               {/* Reactions */}
-              <div className="flex items-center justify-between w-[190px] h-[28px] gap-4 mt-2">
+              <div className="flex items-center justify-between w-[190px] h-[28px] gap-4 mt-2 text-sm">
                 <span className="flex items-center gap-1 text-red-500">
                   <span className="material-symbols-rounded text-lg">
                     favorite
                   </span>{" "}
-                  120
+                  10
                 </span>
                 <span className="flex items-center gap-1 text-gray-500">
                   <span className="material-symbols-rounded text-lg">
@@ -286,19 +285,19 @@ const SocialMediaFeed: React.FC = () => {
                   <span className="material-symbols-rounded text-lg">
                     favorite
                   </span>{" "}
-                  120
+                  250
                 </span>
                 <span className="flex items-center gap-1 text-gray-500">
                   <span className="material-symbols-rounded text-lg">
                     chat_bubble
                   </span>{" "}
-                  35
+                  25
                 </span>
                 <span className="flex items-center gap-1 text-gray-500">
                   <span className="material-symbols-rounded text-lg">
                     repeat
                   </span>{" "}
-                  15
+                  17
                 </span>
               </div>
             </div>
@@ -342,19 +341,19 @@ const SocialMediaFeed: React.FC = () => {
                   <span className="material-symbols-rounded text-lg">
                     favorite
                   </span>{" "}
-                  120
+                  135
                 </span>
                 <span className="flex items-center gap-1 text-gray-500">
                   <span className="material-symbols-rounded text-lg">
                     chat_bubble
                   </span>{" "}
-                  35
+                  55
                 </span>
                 <span className="flex items-center gap-1 text-gray-500">
                   <span className="material-symbols-rounded text-lg">
                     repeat
                   </span>{" "}
-                  15
+                  10
                 </span>
               </div>
             </div>
