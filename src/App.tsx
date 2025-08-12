@@ -1,12 +1,10 @@
-import { Navbar } from './components/ui/navbar/Navbar'
-import HomePage from './pages/HomePage'
+import { AppRoutes } from './routes/AppRoutes'
 import './index.css'
 
 export default function App() {
   return (
     <div>
-      <Navbar />
-      <HomePage />
+      <AppRoutes />
     </div>
   )
 }

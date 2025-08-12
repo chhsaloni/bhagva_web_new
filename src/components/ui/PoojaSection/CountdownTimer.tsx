@@ -24,17 +24,17 @@ const CountdownTimer = ({ targetTime }: { targetTime: string }) => {
     }, [targetTime]);
 
     return (
-        <div className="flex flex-row justify-evenly items-center text-primary h-36">
+        <div className="flex flex-row justify-evenly items-center text-primary h-36 md:w-[33rem]">
             <div className="flex flex-col items-center">
-                <span className="text-5xl ">{time.hours}</span>
+                <span className="text-4xl ">{time.hours}</span>
                 <div className="mt-2 text-sm">HOURS</div>
             </div>
             <div className="flex flex-col items-center">
-                <span className="text-5xl ">{time.minutes}</span>
+                <span className="text-4xl ">{time.minutes}</span>
                 <div className="mt-2 text-sm">MINUTES</div>
             </div>
             <div className="flex flex-col items-center">
-                <span className="text-5xl ">{time.seconds}</span>
+                <span className="text-4xl ">{time.seconds}</span>
                 <div className="mt-2 text-sm">SECONDS</div>
             </div>
         </div>

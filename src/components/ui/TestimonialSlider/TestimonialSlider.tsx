@@ -27,7 +27,7 @@ export const TestimonialSlider = () => {
     }, [isHovered]);
 
     return (
-        <div className="relative w-full bg-white px-4 md:px-8 py-10 overflow-hidden">
+        <div className="relative w-full bg-white px-4 md:px-10 py-10 overflow-hidden">
             <div className="flex justify-between items-center mb-6 px-4">
                 <h2 className="text-xl md:text-2xl text-black">Testimonials</h2>
                 <Link to="/testimonials" className="text-primary text-sm md:text-base hover:underline" >
