@@ -4,7 +4,7 @@ import TodaysPoojaSection from '../components/ui/PoojaSection/TodaysPoojaSection
 import SocialFeed from '../components/ui/SocialMediaFeed/SocialFeed';
 import JaapSection from '../components/ui/jaap/JaapSection';
 import BlogSpot from '../components/ui/Blog/BlogSpot';
-import PurohitSection from 'src/components/ui/PurohitSection/PurohitSection';
+import PurohitSection  from 'src/components/ui/PurohitSection/PurohitSection';
 import { KundliSection } from 'src/components/ui/KundliSection/KundliSection';
 import { OurStoreSection } from 'src/components/ui/OurStoreSection/OurStoreSection';
 import { TestimonialSlider } from 'src/components/ui/TestimonialSlider/TestimonialSlider';
