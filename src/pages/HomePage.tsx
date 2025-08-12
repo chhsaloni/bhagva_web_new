@@ -9,33 +9,62 @@ import { KundliSection } from 'src/components/ui/KundliSection/KundliSection';
 import { OurStoreSection } from 'src/components/ui/OurStoreSection/OurStoreSection';
 import { TestimonialSlider } from 'src/components/ui/TestimonialSlider/TestimonialSlider';
 import { DownloadAppSection } from 'src/components/ui/DownloadAppSection/DownloadAppSection';
-import { Footer } from 'src/components/ui/Footer/Footer';
 import SearchLocation from 'src/components/ui/carousal/SearchLocation';
+import AnimateOnScroll from 'src/components/common/AnimateOnScroll';
 
 const HomePage = () => {
     return (
         <>
             <SearchLocation />
-            <HeroCarousel />
+            <AnimateOnScroll direction="up">
+                <HeroCarousel />
+            </AnimateOnScroll>
+
             <div className="w-screen mt-4">
                 <div className="flex flex-col lg:flex-row gap-6 md:px-10">
+                    {/* LEFT COLUMN */}
                     <div className="w-full lg:w-2/3 flex flex-col gap-6">
-                        <ServicesSection />
-                        <TodaysPoojaSection />
-                        <PurohitSection />
+                        <AnimateOnScroll direction="left">
+                            <ServicesSection />
+                        </AnimateOnScroll>
+                        <AnimateOnScroll direction="left" delay={0.2}>
+                            <TodaysPoojaSection />
+                        </AnimateOnScroll>
+                        <AnimateOnScroll direction="left" delay={0.4}>
+                            <PurohitSection />
+                        </AnimateOnScroll>
                     </div>
+
+                    {/* Divider */}
                     <div className="hidden lg:block w-px mt-10 bg-[#FF9933]"></div>
+
+                    {/* RIGHT COLUMN */}
                     <div className="w-full lg:w-1/3 flex flex-col gap-6 md:ml-6">
-                        <SocialFeed />
-                        <JaapSection />
-                        <BlogSpot />
+                        <AnimateOnScroll direction="right">
+                            <SocialFeed />
+                        </AnimateOnScroll>
+                        <AnimateOnScroll direction="right" delay={0.2}>
+                            <JaapSection />
+                        </AnimateOnScroll>
+                        <AnimateOnScroll direction="right" delay={0.4}>
+                            <BlogSpot />
+                        </AnimateOnScroll>
                     </div>
                 </div>
-                <KundliSection />
-                <OurStoreSection />
-                <TestimonialSlider />
-                <DownloadAppSection />
-                <Footer />
+
+                {/* Remaining Sections */}
+                <AnimateOnScroll direction="up">
+                    <KundliSection />
+                </AnimateOnScroll>
+                <AnimateOnScroll direction="up" delay={0.2}>
+                    <OurStoreSection />
+                </AnimateOnScroll>
+                <AnimateOnScroll direction="up" delay={0.4}>
+                    <TestimonialSlider />
+                </AnimateOnScroll>
+                <AnimateOnScroll direction="up" delay={0.6}>
+                    <DownloadAppSection />
+                </AnimateOnScroll>
             </div>
         </>
     );
