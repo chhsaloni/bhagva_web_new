@@ -1,0 +1,57 @@
+{
+  "family": "bhagva-web-new-task-definition-v1",
+  "taskRoleArn": "arn:aws:iam::699475941677:role/ecsTaskExecutionRole",
+  "executionRoleArn": "arn:aws:iam::699475941677:role/ecsTaskExecutionRole",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "256",
+  "memory": "512",
+  "containerDefinitions": [
+    {
+      "name": "bhagva-web-new-container-v1",
+      "image": "PLACEHOLDER_IMAGE_URI",
+      "portMappings": [
+        {
+          "containerPort": 80,
+          "hostPort": 80,
+          "protocol": "tcp"
+        }
+      ],
+      "essential": true,
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/bhagva-web-new-task-definition-v1",
+          "awslogs-region": "ap-south-1",
+          "awslogs-stream-prefix": "ecs"
+        }
+      },
+      "secrets": [
+        {
+          "name": "VITE_INSTAGRAM_ACCESS_TOKEN",
+          "valueFrom": "arn:aws:secretsmanager:ap-south-1:699475941677:secret:bhagva-web-app-secrets-EeANOE:VITE_INSTAGRAM_ACCESS_TOKEN::"
+        },
+        {
+          "name": "VITE_FACEBOOK_ACCESS_TOKEN",
+          "valueFrom": "arn:aws:secretsmanager:ap-south-1:699475941677:secret:bhagva-web-app-secrets-EeANOE:VITE_FACEBOOK_ACCESS_TOKEN::"
+        },
+        {
+          "name": "VITE_FACEBOOK_PAGE_ID",
+          "valueFrom": "arn:aws:secretsmanager:ap-south-1:699475941677:secret:bhagva-web-app-secrets-EeANOE:VITE_FACEBOOK_PAGE_ID::"
+        },
+        {
+          "name": "VITE_INSTAGRAM_ID",
+          "valueFrom": "arn:aws:secretsmanager:ap-south-1:699475941677:secret:bhagva-web-app-secrets-EeANOE:VITE_INSTAGRAM_ID::"
+        },
+        {
+          "name": "VITE_YOUTUBE_CHANNEL_ID",
+          "valueFrom": "arn:aws:secretsmanager:ap-south-1:699475941677:secret:bhagva-web-app-secrets-EeANOE:VITE_YOUTUBE_CHANNEL_ID::"
+        },
+        {
+          "name": "VITE_YOUTUBE_API_KEY",
+          "valueFrom": "arn:aws:secretsmanager:ap-south-1:699475941677:secret:bhagva-web-app-secrets-EeANOE:VITE_YOUTUBE_API_KEY::"
+        }
+      ]
+    }
+  ]
+}
