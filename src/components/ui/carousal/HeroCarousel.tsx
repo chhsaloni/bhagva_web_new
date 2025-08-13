@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FaChevronRight, FaChevronLeft } from 'react-icons/fa';
+import { CiPlay1 } from "react-icons/ci";
 import carosal1 from '../../../assets/carosal1.png';
 import carosal2 from '../../../assets/carosal2.png';
 const images = [carosal1, carosal2];
@@ -32,11 +32,11 @@ export const HeroCarousel = () => {
                 ))}
             </div>
 
-            <button onClick={prevSlide} className="absolute top-1/2 left-2 sm:left-3 transform -translate-y-1/2 bg-white/70 hover:bg-white rounded-full p-1 sm:p-2 transition-all" >
-                <FaChevronLeft className="w-4 h-4 sm:w-6 sm:h-6 text-black" />
+            <button onClick={prevSlide} className="absolute top-1/2 left-2 sm:left-3 transform -translate-y-1/2 bg-white hover:bg-white rounded-full  sm:p-2 transition-all -scale-x-100" >
+                <CiPlay1 className="w-2 h-2 sm:w-4 sm:h-4 text-black " />
             </button>
-            <button onClick={nextSlide} className="absolute top-1/2 right-2 sm:right-3 transform -translate-y-1/2 bg-white/70 hover:bg-white rounded-full p-1 sm:p-2 transition-all">
-                <FaChevronRight className="w-4 h-4 sm:w-6 sm:h-6 text-black" />
+            <button onClick={nextSlide} className="absolute top-1/2 right-2 sm:right-3 transform -translate-y-1/2 bg-white hover:bg-white rounded-full p-1 sm:p-2 transition-all">
+                <CiPlay1 className="w-2 h-2 sm:w-4 sm:h-4 text-black" />
             </button>
             <div className="absolute py-1 px-3 rounded-full bg-slate-300 bottom-2 sm:bottom-4 left-1/2 transform -translate-x-1/2 flex gap-2 opacity-90">
                 {images.map((_, index) => (
