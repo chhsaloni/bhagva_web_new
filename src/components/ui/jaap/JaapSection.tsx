@@ -20,7 +20,7 @@ const JaapSection = () => (
                 <h3 className="text-base font-semibold text-gray-900">
                     {jaapData.title}
                 </h3>
-                <p className="text-sm text-gray-500">{jaapData.description}</p>
+                {/* <p className="text-sm text-gray-500">{jaapData.description}</p> */}
 
                 <SaffronButton className="w-32 h-8 mt-2 font-medium text-xs shadow-md">
                     Start Chant

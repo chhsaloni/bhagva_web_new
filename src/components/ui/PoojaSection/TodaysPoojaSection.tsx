@@ -4,7 +4,7 @@ import { SaffronButton } from 'src/components/common/Button';
 
 const TodaysPoojaSection = () => {
     return (
-        <section className="my-5 px-4 sm:px-4 md:px-4 lg:px-0 md:w-[42rem]">
+        <section className="my-5 px-4 sm:px-2 md:px-4 lg:px-0 md:w-[42rem]">
             <h2 className="text-2xl text-black mb-3">
                 Today's Pooja
             </h2>
@@ -16,7 +16,7 @@ const TodaysPoojaSection = () => {
                 Let the sacred chants and offerings wash away negativity and bring clarity for the day ahead.
             </p>
             <CountdownTimer targetTime="07:00:00" />
-            <SaffronButton className=" w-full md:w-[13rem]  h-9 mt-4 ">
+            <SaffronButton className=" w-64 h-8 ">
                 Book Pooja
             </SaffronButton>
         </section>
