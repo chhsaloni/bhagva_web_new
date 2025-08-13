@@ -193,8 +193,11 @@ const config = {
       },
     },
   },
+  plugins: [
+    flowbitePlugin,
+    tailwindcssAnimate,
+  ],
 
-  plugins: [flowbitePlugin, tailwindcssAnimate],
 } satisfies Config;
 
 export default config;

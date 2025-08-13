@@ -36,7 +36,7 @@ export const Navbar = () => {
     }, [mobileOpen]);
 
     return (
-        <nav ref={navRef} className="bg-white shadow-md px-4 md:px-8 py-3 sticky top-0 z-50">
+        <nav ref={navRef} className="bg-white shadow-md px-4 md:px-8 py-3 ">
             <div className="flex justify-between items-center">
                 <div className="flex-shrink-0">
                     <Link to="/" className="flex items-center" onClick={() => setMobileOpen(false)}>
@@ -49,7 +49,7 @@ export const Navbar = () => {
                 </div>
 
                 {/* Desktop menu */}
-                <div className="hidden md:block h-10">
+                <div className="hidden md:block h-10 md:sticky top-0 z-50">
                     <ul className="inline-flex items-center gap-[28px]  text-[12px] leading-[18px] text-black-text h-full">
                         {navItems.map((item) => (
                             <li key={item.label} className="flex items-center h-full hover:underline underline-offset-[15px] hover:text-primary" >
