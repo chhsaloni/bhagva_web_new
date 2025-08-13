@@ -54,7 +54,7 @@ export const BottomBar = () => {
                             <FaLinkedinIn size={20} />
                         </Link>
                     </div>
-                    <div className="flex items-start gap-2 max-w-sm text-black text-xs">
+                    <div className="flex items-start gap-2 max-w-xs text-black text-xs">
                         <FaMapPin className="text-primary mt-1" size={20} />
                         <span>
                             Unit No. 442-43, Tower B3, Spaze IT Park, Sector-49, Sohna Road, Gurgaon, Gurugram, Haryana, India, 122018.
@@ -65,7 +65,7 @@ export const BottomBar = () => {
                         <span className="text-xs">info@bhagva.in</span>
                     </div>
 
-                    <div className="flex items-center gap-1 text-black text-sm">
+                    <div className="flex items-center gap-1 text-black text-xs">
                         <FaPhone className="text-primary transform -scale-x-100" size={20} />
                         <span>+91 9667877992</span>
                     </div>
@@ -91,7 +91,7 @@ export const BottomBar = () => {
                 </div>
 
                 <div>
-                    <p className="text-sm  mb-2 text-primary">Follow us on</p>
+                    <p className="text-xs  mb-2 text-primary">Follow us on</p>
                     <div className="flex gap-4 text-xl text-primary">
                         <Link to="https://www.instagram.com/bhagva.official/" target="_blank" rel="noopener noreferrer" className="cursor-pointer hover:text-primary/70">
                             <FaInstagram size={20} />

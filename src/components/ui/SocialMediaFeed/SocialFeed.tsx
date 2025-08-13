@@ -2,24 +2,14 @@ import React, { useEffect, useState } from "react";
 import bhagvaLogo from "../../../assets/Bhagva_logo.png";
 import { Link } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "src/reduxStore/hooks/hooks";
-import {
-  fetchFaceBookPosts,
-  fetchInstaPosts,
-  fetchYouTubeVideos,
-} from "src/reduxStore/slices/SocialMediaSlice";
+import { fetchFaceBookPosts, fetchInstaPosts, fetchYouTubeVideos, } from "src/reduxStore/slices/SocialMediaSlice";
 import { FaceBookPosts, InstaPost, YouTubeVideos } from "src/types/types";
 
 const tabs = ["Instagram", "Facebook", "YouTube"];
 
 const SocialMediaFeed: React.FC = () => {
   const dispatch = useAppDispatch();
-  const {
-    instaPosts,
-    faceBookPosts,
-    youTubeVideos,
-    loading,
-    error,
-  } = useAppSelector((state) => state.socialMedia);
+  const { instaPosts, faceBookPosts, youTubeVideos, loading, error, } = useAppSelector((state) => state.socialMedia);
 
   const [activeTab, setActiveTab] = useState("Instagram");
 
@@ -76,7 +66,7 @@ const SocialMediaFeed: React.FC = () => {
   );
 
   const renderYouTubeCard = (video: YouTubeVideos) => (
-    <div key={video?.id.videoId} className="p-4 bg-white  rounded-2xl transition hover:shadow-md w-[347px]" >
+    <div key={video?.id.videoId} className="p-4 bg-white  rounded-2xl transition hover:shadow-md w-[347px] border-2" >
       <Header />
       <p className="text-sm text-gray-800 mb-3 line-clamp-2">
         {video?.snippet.title}
@@ -119,8 +109,8 @@ const SocialMediaFeed: React.FC = () => {
   );
   return (
     <div className="w-full p-4 bg-white mt-6">
-      <h2 className="text-sm text-black mb-4">Social Media Feed</h2>
-
+      <h2 className="text-sm text-black mb-2">Social Media Feed</h2>
+      <hr className=" border-primary border-t mb-2 " />
       <div className="flex mb-4">
         {tabs.map((tab) => (
           <button

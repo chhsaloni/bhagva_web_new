@@ -8,9 +8,9 @@ import { Link } from "react-router-dom";
 
 const PurohitSection = () => {
     return (
-        <section className="my-12 px-2 md:px-4 md:w-[45rem]">
+        <section className="my-12 px-2 md:px-0  md:w-[45rem]">
             <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
-                <h2 className="text-2xl text-black font-semibold sm:w-[80%]">
+                <h2 className="text-xl md:text-2xl text-black font-semibold sm:w-[80%]">
                     Sanatan Purohits You Can Trust
                 </h2>
                 <Link to="#" className="text-primary text-sm hover:underline self-start sm:self-center">
@@ -42,7 +42,7 @@ const PurohitSection = () => {
                         <img src={P3} alt="Purohit 1" className="rounded-xl object-cover w-28 h-48" />
                         <img src={P2} alt="Purohit 2" className="rounded-xl object-cover w-40 h-60" />
                     </div>
-                    <SaffronButton className="w-64 h-10">
+                    <SaffronButton className="w-64 h-8">
                         Schedule My Pooja
                     </SaffronButton>
                 </div>

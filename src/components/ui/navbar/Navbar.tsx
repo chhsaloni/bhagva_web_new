@@ -36,7 +36,10 @@ export const Navbar = () => {
     }, [mobileOpen]);
 
     return (
-        <nav ref={navRef} className="bg-white shadow-md px-4 md:px-8 py-3 ">
+        <nav
+            ref={navRef}
+            className={`bg-white shadow-md px-4 md:px-8 py-3 ${mobileOpen ? "z-50" : "z-30"} relative`}
+        >
             <div className="flex justify-between items-center">
                 <div className="flex-shrink-0">
                     <Link to="/" className="flex items-center" onClick={() => setMobileOpen(false)}>
@@ -49,7 +52,7 @@ export const Navbar = () => {
                 </div>
 
                 {/* Desktop menu */}
-                <div className="hidden md:block h-10 md:sticky top-0 z-50">
+                <div className="hidden md:block h-10 md:sticky top-0">
                     <ul className="inline-flex items-center gap-[28px]  text-[12px] leading-[18px] text-black-text h-full">
                         {navItems.map((item) => (
                             <li key={item.label} className="flex items-center h-full hover:underline underline-offset-[15px] hover:text-primary" >
@@ -72,7 +75,7 @@ export const Navbar = () => {
                 </div>
 
                 {/* Mobile menu toggle */}
-                <div className="md:hidden flex items-center">
+                <div className="md:hidden flex items-center top-0 z-50">
                     <button onClick={() => setMobileOpen(!mobileOpen)}>
                         {mobileOpen ? <X size={24} /> : <Menu size={24} />}
                     </button>
@@ -81,7 +84,7 @@ export const Navbar = () => {
 
             {/* Mobile menu */}
             {mobileOpen && (
-                <ul className="md:hidden mt-4 space-y-2 px-2  font-medium text-[12px] leading-[18px] text-black-text">
+                <ul className="md:hidden mt-4 space-y-2 px-2  font-medium text-[12px] leading-[18px] text-black-text z-50">
                     <li>
                         <SaffronButton className="w-full flex items-center justify-center gap-2 rounded-xl py-3 bg-primary text-white text-sm  font-medium hover:opacity-90 transition">
                             Book Pooja
