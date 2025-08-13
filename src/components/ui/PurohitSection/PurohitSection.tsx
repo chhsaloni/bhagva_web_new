@@ -37,7 +37,7 @@ const PurohitSection = () => {
             </div>
             {/* Desktop view - original layout */}
             <div className="mt-6 hidden md:flex flex-row gap-4 flex-wrap md:flex-nowrap">
-                <div className="flex flex-col justify-between">
+                <div className="flex flex-col justify-between mr-8 ">
                     <div className="flex flex-row gap-4 flex-wrap md:flex-nowrap">
                         <img src={P3} alt="Purohit 1" className="rounded-xl object-cover w-28 h-48" />
                         <img src={P2} alt="Purohit 2" className="rounded-xl object-cover w-40 h-60" />
