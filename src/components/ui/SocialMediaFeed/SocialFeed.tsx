@@ -24,7 +24,7 @@ const SocialMediaFeed: React.FC = () => {
   }, [dispatch, activeTab, instaPosts.length, faceBookPosts.length, youTubeVideos.length]);
 
   const renderInstagramCard = (post: InstaPost) => (
-    <div key={post?.id} className="p-4 bg-white rounded-2xl  transition hover:shadow-md w-[347px]" >
+    <div key={post?.id} className="p-4 bg-white rounded-2xl  transition hover:shadow-md w-full lg:w-[300px]" >
       <Header />
       <p className="text-sm text-gray-800 mb-3 line-clamp-2">
         {post?.caption}
@@ -49,7 +49,7 @@ const SocialMediaFeed: React.FC = () => {
   );
 
   const renderFacebookCard = (post: FaceBookPosts) => (
-    <div key={post?.id} className="p-4 bg-white  rounded-2xl transition hover:shadow-md w-[347px]">
+    <div key={post?.id} className="p-4 bg-white  rounded-2xl transition hover:shadow-md ">
       <Header />
       <p className="text-sm text-gray-800 mb-3 line-clamp-2">
         {post?.message}
@@ -66,7 +66,7 @@ const SocialMediaFeed: React.FC = () => {
   );
 
   const renderYouTubeCard = (video: YouTubeVideos) => (
-    <div key={video?.id.videoId} className="p-4 bg-white  rounded-2xl transition hover:shadow-md w-[347px] border-2" >
+    <div key={video?.id.videoId} className="p-4 bg-white  rounded-2xl transition hover:shadow-md  border-2" >
       <Header />
       <p className="text-sm text-gray-800 mb-3 line-clamp-2">
         {video?.snippet.title}
@@ -108,7 +108,7 @@ const SocialMediaFeed: React.FC = () => {
     </div>
   );
   return (
-    <div className="w-full p-4 bg-white mt-6">
+    <div className="my-10 px-4">
       <h2 className="text-sm text-black mb-2">Social Media Feed</h2>
       <hr className=" border-primary border-t mb-2 " />
       <div className="flex mb-4">

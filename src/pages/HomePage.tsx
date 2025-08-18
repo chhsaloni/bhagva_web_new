@@ -23,7 +23,7 @@ const HomePage = () => {
             <div className="w-screen mt-4">
                 <div className="flex flex-col lg:flex-row gap-6 md:px-10">
                     {/* LEFT COLUMN */}
-                    <div className="w-full lg:w-2/3 flex flex-col gap-6">
+                    <div className="w-full lg:basis-3/4 xl:basis-4/5 flex flex-col gap-6">
                         <AnimateOnScroll direction="left">
                             <ServicesSection />
                         </AnimateOnScroll>
@@ -39,7 +39,7 @@ const HomePage = () => {
                     <div className="hidden lg:block w-px mt-10 bg-[#FF9933]"></div>
 
                     {/* RIGHT COLUMN */}
-                    <div className="w-full lg:w-1/3 flex flex-col gap-6 md:ml-6">
+                    <div className="w-full lg:basis-1/4 xl:basis-1/5 flex flex-col gap-6 ">
                         <AnimateOnScroll direction="right">
                             <SocialFeed />
                         </AnimateOnScroll>

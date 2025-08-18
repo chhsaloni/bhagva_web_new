@@ -8,7 +8,7 @@ const JaapSection = () => (
         <h2 className="text-sm font-medium text-black mb-2">Jaap</h2>
         <hr className="border-t border-primary mb-4 " />
 
-        <div className="rounded-xl overflow-hidden shadow-md bg-white max-w-xs">
+        <div className="rounded-xl overflow-hidden shadow-md bg-white ">
             <div className="relative">
                 <img src={jaap} alt="Jaap Image" className="w-full  object-cover" />
                 <span className="absolute top-2 left-2 bg-orange-500 text-white text-xs font-medium px-3 py-1 rounded-full shadow">
@@ -20,8 +20,6 @@ const JaapSection = () => (
                 <h3 className="text-base font-semibold text-gray-900">
                     {jaapData.title}
                 </h3>
-                {/* <p className="text-sm text-gray-500">{jaapData.description}</p> */}
-
                 <SaffronButton className="w-32 h-8 mt-2 font-medium text-xs shadow-md">
                     Start Chant
                 </SaffronButton>
