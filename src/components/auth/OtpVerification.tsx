@@ -59,11 +59,11 @@ export const OtpVerification = ({ onCancel, onVerify, timer, onResend, incorrect
                         onChange={(e) => handleChange(e, idx)}
                         onKeyDown={(e) => handleKeyDown(e, idx)}
                         className={`w-10 h-10 text-center border rounded-md font-bold text-lg
-              ${incorrectOtp
+                        ${incorrectOtp
                                 ? "border-red-500 text-red-600 bg-red-50"
                                 : "border-gray-300 focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
                             }
-            `}
+                        `}
                         autoComplete="one-time-code"
                     />
                 ))}
@@ -86,18 +86,14 @@ export const OtpVerification = ({ onCancel, onVerify, timer, onResend, incorrect
             </div>
 
             <div className="flex space-x-4">
-                <SaffronButton onClick={onCancel} className="flex-1 bg-white  border border-primary text-primary">
+                <SaffronButton onClick={onCancel} className="flex-1 h-8">
                     Cancel
                 </SaffronButton>
                 <SaffronButton
                     onClick={() => onVerify(otpValues.join(""))}
                     disabled={otpValues.some((v) => v === "")}
-                    className={`flex-1 py-2 rounded-md bg-white
-            ${otpValues.some((v) => v === "")
-                            ? "bg-orange-300 cursor-not-allowed"
-                            : "bg-orange-500 hover:bg-orange-600"
-                        }
-          `}
+                    className={`flex-1 h-8
+                    ${otpValues.some((v) => v === "") ? "bg-primary/90 cursor-not-allowed" : "h-8"} `}
                 >
                     Log in
                 </SaffronButton>
