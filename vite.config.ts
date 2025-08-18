@@ -6,7 +6,7 @@ import svgr from '@svgr/rollup';
 
 // https://vitejs.dev/config/
 export default defineConfig({
-   base: '/',
+  base: '/',
   resolve: {
     alias: {
       src: resolve(__dirname, 'src'),
@@ -16,6 +16,10 @@ export default defineConfig({
     loader: 'tsx',
     include: /src\/.*\.tsx?$/,
     exclude: [],
+  },
+  server: {
+    port: 4002,
+    strictPort: true,
   },
   optimizeDeps: {
     esbuildOptions: {
