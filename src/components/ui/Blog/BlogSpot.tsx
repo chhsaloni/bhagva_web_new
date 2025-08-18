@@ -1,4 +1,5 @@
 import { SaffronButton } from "src/components/common/Button";
+import { Link } from "react-router-dom";
 import blog1 from "../../../assets/blog1.png";
 const BlogSpot = () => {
   return (
@@ -6,7 +7,7 @@ const BlogSpot = () => {
       <div className="flex justify-between items-center  pb-2 ">
         <h2 className="text-sm ">Blog Spot</h2>
         <span className="text-primary text-sm  cursor-pointer">
-          See all
+          <Link to="/blogs">See All</Link>
         </span>
       </div>
       <hr className="border-t border-orange-200 mb-4 " />

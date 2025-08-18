@@ -7,7 +7,7 @@ export const MainLayout = () => {
     return (
         <>
             <Navbar />
-            <main className="min-h-screen"><Outlet /></main>
+            <main className="min-h-screen pt-10"><Outlet /></main>
             <Footer />
         </>
     );
