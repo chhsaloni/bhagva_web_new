@@ -16,7 +16,9 @@ export const HeroCarousel = () => {
     };
 
     return (
-        <div className="relative w-full overflow-hidden h-[35.5rem] md:h-96  rounded-b-2xl">
+       <div className="relative w-full overflow-hidden h-[35.5rem] md:h-[40rem] lg:h-[48rem] xl:h-[35rem] rounded-b-2xl">
+
+
             <div
                 className="flex transition-transform duration-700 ease-in-out h-full"
                 style={{ transform: `translateX(-${current * 100}%)` }}
