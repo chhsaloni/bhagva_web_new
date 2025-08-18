@@ -10,10 +10,10 @@ import { Signup } from "src/components/auth/Signup"; // adjust path
 const navItems = [
   { label: "Our Store", path: "/our-store" },
   { label: "Register as Pandit", path: "/register-pandit" },
-  { label: "Reach Us", path: "/reach-us" },
   { label: "Plan your travel", path: "/plan-travel" },
   { label: "Partner with us", path: "/partner" },
   { label: "Pooja Vidhi", path: "/pooja-vidhi" },
+  { label: "About", path: "/about"},
 ];
 
 export const Navbar = () => {
