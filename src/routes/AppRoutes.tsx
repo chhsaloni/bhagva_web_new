@@ -2,12 +2,16 @@ import { Routes, Route } from "react-router-dom";
 import { MainLayout } from "../components/layout/MainLayout";
 import { ComingSoon } from "src/components/common/CommingSoon";
 import HomePage from "../pages/HomePage";
+import { ScrollToTop } from "src/components/utils/scrollToTop";
 
 export const AppRoutes = () => {
   return (
-    <Routes>
+     <>
+     <ScrollToTop />
+     <Routes>
       {/* Routes using the main layout */}
       <Route element={<MainLayout />}>
+       
         {/* Main pages */}
         <Route path="/" element={<HomePage />} />
         <Route path="/our-store" element={<ComingSoon title="Our Store Page" />} />
@@ -49,5 +53,7 @@ export const AppRoutes = () => {
 
       </Route>
     </Routes>
+     </>
+    
   );
 };
