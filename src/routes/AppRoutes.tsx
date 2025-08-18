@@ -3,6 +3,7 @@ import { MainLayout } from "../components/layout/MainLayout";
 import { ComingSoon } from "src/components/common/CommingSoon";
 import HomePage from "../pages/HomePage";
 import { ScrollToTop } from "src/components/utils/scrollToTop";
+import BlogsList from "src/pages/BlogListPage";
 
 export const AppRoutes = () => {
   return (
