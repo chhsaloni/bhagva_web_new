@@ -33,3 +33,16 @@ export interface SocialMediaState {
     error: string | null;
 }
 
+export interface Blog {
+    id: number;
+    title: string;
+    excerpt: string;
+    author: string;
+    authorImage: string;
+    date: string;
+    readTime: string;
+    banner: string;
+    content: string;
+    likes: number;
+    related: Blog[];
+}
