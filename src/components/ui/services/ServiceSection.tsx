@@ -24,7 +24,7 @@ const ServicesSection = () => (
         <div className="w-full flex justify-center ">
             <div className="grid grid-cols-1  md:grid-cols-2 lg:grid-cols-4 w-full">
                 {services.map(service => (
-                    <ServiceCard key={service.id} {...service} />
+                    <ServiceCard routePath={service.path} key={service.id} {...service} />
                 ))}
             </div>
         </div>
