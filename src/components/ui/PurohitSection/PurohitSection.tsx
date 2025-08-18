@@ -9,7 +9,7 @@ import { Link } from "react-router-dom";
 const PurohitSection = () => {
     return (
         <section className="my-10 px-4 lg:px-0">
-            <div className="flex flex-col sm:flex-row  sm:items-center gap-2">
+            <div className="flex flex-col justify-between sm:flex-row  sm:items-center gap-2">
                 <h2 className="text-xl md:text-2xl text-black font-semibold sm:w-[80%]">
                     Sanatan Purohits You Can Trust
                 </h2>
