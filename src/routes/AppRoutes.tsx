@@ -2,6 +2,7 @@ import { Routes, Route } from "react-router-dom";
 import { MainLayout } from "../components/layout/MainLayout";
 import { ComingSoon } from "src/components/common/CommingSoon";
 import HomePage from "../pages/HomePage";
+import BlogsList from "src/pages/BlogListPage";
 
 export const AppRoutes = () => {
   return (
@@ -28,7 +29,7 @@ export const AppRoutes = () => {
         <Route path="/about" element={<ComingSoon title="About" />} />
         <Route path="/features" element={<ComingSoon title="Features" />} />
         <Route path="/team" element={<ComingSoon title="Team" />} />
-        <Route path="/blogs" element={<ComingSoon title="Blogs" />} />
+        <Route path="/blogs" element={<BlogsList />} />
         <Route path="/contact" element={<ComingSoon title="Contact" />} />
 
         {/* ✅ New Footer Routes */}
