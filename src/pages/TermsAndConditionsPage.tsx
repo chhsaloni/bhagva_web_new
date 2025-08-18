@@ -172,8 +172,8 @@ const TermsAndConditions: React.FC = () => {
             <p className="text-secondary">
                 If you have any questions regarding these Terms & Conditions, please
                 contact us at{" "}
-                <a href="mailto:support@example.com" className="text-orange-600 underline">
-                    support@example.com
+                <a href="mailto:support@example.com" className="text-primary underline">
+                    info@bhagva.in
                 </a>
                 .
             </p>
