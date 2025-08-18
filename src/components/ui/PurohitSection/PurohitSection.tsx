@@ -8,8 +8,8 @@ import { Link } from "react-router-dom";
 
 const PurohitSection = () => {
     return (
-        <section className="my-12 px-2 md:px-0  md:w-[45rem]">
-            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
+        <section className="my-10 px-4 lg:px-0">
+            <div className="flex flex-col sm:flex-row  sm:items-center gap-2">
                 <h2 className="text-xl md:text-2xl text-black font-semibold sm:w-[80%]">
                     Sanatan Purohits You Can Trust
                 </h2>
@@ -17,12 +17,12 @@ const PurohitSection = () => {
                     See all
                 </Link>
             </div>
-            <p className="text-sm text-secondary mt-2 max-w-[43rem] flex gap-4 justify-evenly">
+            <p className="text-sm text-secondary mt-2 flex gap-4 justify-evenly">
                 From sacred rituals to life’s spiritual milestones, our Vedic scholars
                 offer authentic ceremonies and heartfelt guidance across India and
-                beyond. Whether streaming live from divine temples or conducting the
-                ritual from the comfort of your home, our learned Vedic pandits stand by
-                to assist you in your spiritual journey.
+                beyond.</p> <p> Whether streaming live from divine temples or conducting the
+                    ritual from the comfort of your home, our learned Vedic pandits stand by
+                    to assist you in your spiritual journey.
             </p>
             <div className="md:hidden">
                 <div className="mt-6 flex gap-4 overflow-x-auto  scrollbar-hide snap-x">
@@ -36,9 +36,9 @@ const PurohitSection = () => {
                 </SaffronButton>
             </div>
             {/* Desktop view - original layout */}
-            <div className="mt-6 hidden md:flex flex-row gap-4 flex-wrap md:flex-nowrap">
-                <div className="flex flex-col justify-between mr-8 ">
-                    <div className="flex flex-row gap-4 flex-wrap md:flex-nowrap">
+            <div className="mt-6 hidden md:flex flex-row gap-2 flex-wrap md:flex-nowrap object-cover">
+                <div className="flex flex-col justify-between md:pr-6 lg:pr-0 ">
+                    <div className="flex flex-row gap-2 flex-wrap md:flex-nowrap">
                         <img src={P3} alt="Purohit 1" className="rounded-xl object-cover w-28 h-48" />
                         <img src={P2} alt="Purohit 2" className="rounded-xl object-cover w-40 h-60" />
                     </div>
@@ -47,7 +47,7 @@ const PurohitSection = () => {
                     </SaffronButton>
                 </div>
                 <img src={P1} alt="Purohit 3" className="rounded-xl object-cover w-40 h-80" />
-                <div className="flex flex-col gap-4">
+                <div className="flex flex-col gap-2">
                     <img src={P5} alt="Purohit 5" className="rounded-xl object-cover w-60 h-28" />
                     <img src={P4} alt="Purohit 4" className="rounded-xl object-cover w-60 h-48" />
                 </div>

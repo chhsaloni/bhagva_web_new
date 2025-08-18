@@ -17,14 +17,19 @@ const services = rawServices.map(service => ({
     image: imageMap[service.image],
 }));
 const ServicesSection = () => (
-    <section className="my-10 px-0 ">
-        <h2 className="text-2xl  text-black mb-3 px-4 sm:px-0">Services</h2>
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:flex lg:flex-wrap lg:gap-4">
-            {services.map(service => (
-                <ServiceCard key={service.id} {...service} />
-            ))}
+    <section className="my-10 px-4 lg:px-0">
+        <h2 className="text-2xl text-black mb-3  sm:text-left ">Services</h2>
+
+        {/* Center container */}
+        <div className="w-full flex justify-center ">
+            <div className="grid grid-cols-1  md:grid-cols-2 lg:grid-cols-4 w-full">
+                {services.map(service => (
+                    <ServiceCard key={service.id} {...service} />
+                ))}
+            </div>
         </div>
     </section>
 );
+
 
 export default ServicesSection;

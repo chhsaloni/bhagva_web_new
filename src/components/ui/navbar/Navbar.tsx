@@ -38,21 +38,20 @@ export const Navbar = () => {
     return (
         <nav
             ref={navRef}
-            className={`bg-white shadow-md px-4 md:px-8 py-3 ${mobileOpen ? "z-50" : "z-30"} relative`}
+            className={`fixed top-0 left-0 w-full bg-white shadow-md px-4 md:px-8 py-3 ${mobileOpen ? "z-50" : "z-40"
+                }`}
         >
+
+
             <div className="flex justify-between items-center">
                 <div className="flex-shrink-0">
                     <Link to="/" className="flex items-center" onClick={() => setMobileOpen(false)}>
-                        <img
-                            src={BhagvaLogo}
-                            alt="Bhagva Logo"
-                            className="h-10 w-40 object-contain"
-                        />
+                        <img src={BhagvaLogo} alt="Bhagva Logo" className="h-10 w-40 object-contain" />
                     </Link>
                 </div>
 
                 {/* Desktop menu */}
-                <div className="hidden md:block h-10 md:sticky top-0">
+                <div className="hidden md:block h-10 ">
                     <ul className="inline-flex items-center gap-[28px]  text-[12px] leading-[18px] text-black-text h-full">
                         {navItems.map((item) => (
                             <li key={item.label} className="flex items-center h-full hover:underline underline-offset-[15px] hover:text-primary" >
@@ -70,7 +69,7 @@ export const Navbar = () => {
                         Book Pooja
                     </SaffronButton>
                     <div className="h-8 w-8 rounded-full bg-primary flex justify-center items-center cursor-pointer">
-                        <User color="white" size={20} />
+                        <Link to="/sign-up" ><User color="white" size={20} /></Link>
                     </div>
                 </div>
 

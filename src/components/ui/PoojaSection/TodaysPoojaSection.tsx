@@ -4,7 +4,7 @@ import { SaffronButton } from 'src/components/common/Button';
 
 const TodaysPoojaSection = () => {
     return (
-        <section className="my-5 px-4 sm:px-2 md:px-4 lg:px-0 md:w-[42rem]">
+        <section className="my-10 px-4 lg:px-0">
             <h2 className="text-2xl text-black mb-3">
                 Today's Pooja
             </h2>
