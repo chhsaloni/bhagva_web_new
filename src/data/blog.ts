@@ -75,7 +75,7 @@ export const blogs = [
         excerpt: "Our team has successfully organized 500+ online poojas...",
         author: "Anil Sharma",
         authorImage: "https://i.pravatar.cc/40?img=2",
-        date: "2025-08-10",
+        date: "2025-12-10",
         readTime: "6m ago",
         banner: blog3,
         content: "<p>Full blog content...</p>",
