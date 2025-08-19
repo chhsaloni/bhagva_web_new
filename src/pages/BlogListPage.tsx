@@ -1,6 +1,5 @@
 import { blogs } from "src/data/blog";
 import BlogCard from "src/components/ui/Blog/BlogCart";
-
 const BlogsList: React.FC = () => {
     const sortedBlogs = [...blogs].sort(
         (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()

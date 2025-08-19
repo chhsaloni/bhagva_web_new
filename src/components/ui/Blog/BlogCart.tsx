@@ -9,11 +9,7 @@ interface BlogCardProps {
 const BlogCard: React.FC<BlogCardProps> = ({ blog }) => {
     return (
         <div className="rounded-xl overflow-hidden shadow-md bg-white hover:shadow-lg transition border">
-            <img
-                src={blog.banner}
-                alt={blog.title}
-                className="w-full h-[220px] object-cover rounded-t-xl"
-            />
+            <img src={blog.banner} alt={blog.title} className="w-full h-[220px] object-cover rounded-t-xl" />
             <div className="p-4">
                 <h3 className="text-lg font-semibold text-gray-900 leading-snug line-clamp-2">
                     {blog.title}

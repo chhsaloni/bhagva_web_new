@@ -3,6 +3,7 @@ import iphone from '../../../assets/iphone.png';
 import qrCode from '../../../assets/qrCode.png';
 import Phone from '../../../assets/Phone.png';
 import phoneBG from '../../../assets/phoneBG.svg';
+import { Link } from 'react-router-dom';
 
 export const DownloadAppSection = () => {
     return (
@@ -20,9 +21,14 @@ export const DownloadAppSection = () => {
                     <div className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-[#242323]" />
                 </div>
                 <div className="flex gap-4 justify-center">
-                    <img src={android} alt="Android" className="h-10 object-contain" />
-                    <img src={iphone} alt="iPhone" className="h-10 object-contain" />
+                    <a href="https://play.google.com/store/apps/details?id=com.bhagva.life&hl=en" target="_blank" rel="noopener noreferrer">
+                        <img src={android} alt="Android" className="h-10 object-contain" />
+                    </a>
+                    <a href="https://apps.apple.com/us/app/bhagva/id6680180380" target="_blank" rel="noopener noreferrer">
+                        <img src={iphone} alt="iPhone" className="h-10 object-contain" />
+                    </a>
                 </div>
+
             </div>
             {/* Desktop version */}
             <div className="hidden  max-w-7xl mx-auto grid-cols-1 md:flex flex-row items-center gap-12">
@@ -36,8 +42,12 @@ export const DownloadAppSection = () => {
                         <div className="absolute bottom-0 right-0 w-10 h-10 border-b border-r border-secondary" />
                     </div>
                     <div className="flex gap-4 justify-center mt-4">
-                        <img src={android} alt="Android" className="w-30 h-12" />
-                        <img src={iphone} alt="iPhone" className="w-30 h-12" />
+                        <Link to="https://apps.apple.com/us/app/bhagva/id6680180380">
+                            <img src={android} alt="Android" className="w-30 h-12" />
+                        </Link>
+                        <Link to="https://play.google.com/store/apps/details?id=com.bhagva.life&hl=en">
+                            <img src={iphone} alt="iPhone" className="w-30 h-12" />
+                        </Link>
                     </div>
                 </div>
                 <div className="relative animate-fade-in-up animation-delay-200 flex justify-center items-center" style={{ backgroundImage: `url(${phoneBG})`, backgroundRepeat: 'no-repeat', backgroundSize: 'contain', backgroundPosition: 'center', width: "40rem", height: '41rem', }}>
