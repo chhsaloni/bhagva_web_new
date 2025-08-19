@@ -5,6 +5,7 @@ import HomePage from "../pages/HomePage";
 import { ScrollToTop } from "src/components/utils/scrollToTop";
 import BlogsList from "src/pages/BlogListPage";
 import TermsAndConditions from "src/pages/TermsAndConditionsPage";
+import About from "src/pages/AboutPage";
 
 export const AppRoutes = () => {
   return (
@@ -31,7 +32,7 @@ export const AppRoutes = () => {
           <Route path="/vr-darshan" element={<ComingSoon title="VR Darshan" />} />
 
           {/* About section */}
-          <Route path="/about" element={<ComingSoon title="About" />} />
+          <Route path="/about" element={<About />} />
           <Route path="/features" element={<ComingSoon title="Features" />} />
           <Route path="/team" element={<ComingSoon title="Team" />} />
           <Route path="/blogs" element={<BlogsList />} />
