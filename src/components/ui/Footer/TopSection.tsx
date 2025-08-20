@@ -5,10 +5,10 @@ import BhagvaLogo from "../../../assets/BhagvaLogo.png";
 export const TopSection = () => {
   return (
     <>
-      <div className="hidden md:block">
-        <hr className="border-primary/10 border my-6 w-lvw px-0 " />
+      <div className="hidden md:block mt-10">
+        <hr className="border-primary/10 border mt-3 w-lvw px-0 " />
       </div>
-      <div className="max-w-7xl mx-auto px-10 py-10 gap-8">
+      <div className="max-w-7xl mx-auto px-10 pt-5 gap-8">
         {/* Mobile */}
         <div className="block md:hidden space-y-4">
           <img
@@ -80,7 +80,7 @@ export const TopSection = () => {
 
         {/* Desktop */}
         <div className="hidden md:block">
-          <div className="w-[21%] flex flex-row justify-between mb-7">
+          <div className="w-[21%] flex flex-row justify-between mb-3">
             <h3 className="text-primary inline-block leading-tight">Service</h3>
             <h3 className="text-primary leading-tight inline-block">Company</h3>
           </div>
