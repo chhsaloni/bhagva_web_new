@@ -38,7 +38,7 @@ const BlogCard: React.FC<BlogCardProps> = ({ blog }) => {
                 </div>
             </div>
             <div className="px-4 pb-4">
-                <Link to={`/blogs/${blog.id}`}>
+                <Link to={`/blog/${blog.id}`}>
                     <SaffronButton className="h-8 text-xs shadow-md">
                         Read full Blog
                     </SaffronButton>
