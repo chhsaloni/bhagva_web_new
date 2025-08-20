@@ -6,6 +6,8 @@ import { ScrollToTop } from "src/components/utils/scrollToTop";
 import BlogsList from "src/pages/BlogListPage";
 import TermsAndConditions from "src/pages/TermsAndConditionsPage";
 import About from "src/pages/AboutPage";
+import BlogDetail from "src/pages/BlogDetailPage";
+import { DownloadAppSection } from "src/components/ui/DownloadAppSection/DownloadAppSection";
 
 export const AppRoutes = () => {
   return (
@@ -36,6 +38,7 @@ export const AppRoutes = () => {
           <Route path="/features" element={<ComingSoon title="Features" />} />
           <Route path="/team" element={<ComingSoon title="Team" />} />
           <Route path="/blogs" element={<BlogsList />} />
+          <Route path="/blog/:id" element={<BlogDetail />} />
           <Route path="/contact" element={<ComingSoon title="Contact" />} />
 
           {/* ✅ New Footer Routes */}
@@ -49,7 +52,7 @@ export const AppRoutes = () => {
           <Route path="/dmca" element={<ComingSoon title="DMCA Compliance" />} />
           <Route path="/fssai" element={<ComingSoon title="FSSAI License" />} />
           <Route path="/trade-license" element={<ComingSoon title="Trade License" />} />
-          <Route path="/downloads" element={<ComingSoon title="Downloads" />} />
+          <Route path="/downloads" element={<DownloadAppSection />} />
 
           <Route path="/privacy-policy" element={<ComingSoon title="Privacy Policy" />} />
           <Route path="/terms-conditions" element={<TermsAndConditions />} />
